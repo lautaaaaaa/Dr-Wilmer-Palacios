@@ -117,7 +117,7 @@ window.CASOS = [
   {
     id: 'caso-12',
     titulo: 'Rinoseptoplastia secundaria',
-    fotos: ['Caso12a.jpg', 'Caso12b.jpg', 'Caso12c.jpg'],
+    fotos: ['Caso12a.jpg', 'Caso12b.jpg', 'Caso12c.jpg', 'Caso12d.jpg'],
     tipo: 'secundaria', abordaje: null, injerto: null,
     postop: '2 años post op',
     desc: 'Rinoseptoplastia secundaria, 2 años post op.\nBuscar resultados naturales en narices ya operadas, donde las estructuras ya fueron modificadas, es el objetivo que deseamos conseguir, y que se mantengan en el tiempo hasta que termine la cicatrización.'
@@ -179,19 +179,29 @@ window.CASOS = [
     desc: 'Rinoseptoplastia secundaria, 4 años post op, buscando naturalidad en el resultado a largo plazo.'
   },
   {
-    id: 'caso-20',
-    titulo: 'Rinoseptoplastia secundaria con injerto costal',
-    fotos: ['Caso20a.jpg', 'Caso20b.jpg', 'Caso20c.jpg', 'Caso20d.jpg'],
-    tipo: 'secundaria', abordaje: 'abierto', injerto: 'costal',
-    postop: '2 años post op',
-    desc: 'Rinoseptoplastia secundaria. Reconstrucción con injerto costal por abordaje externo, optimizando su función nasal, creando una apariencia natural y proveyendo resultados satisfactorios a largo plazo. Estos son mis objetivos cada vez que realizo una cirugía nasal. Foto a los 2 años post op.'
-  },
-  {
     id: 'caso-21',
     titulo: 'Rinoseptoplastia con descenso de la punta nasal',
     fotos: ['Caso21a.jpg', 'Caso21b.jpg', 'Caso21c.jpg', 'Caso21d.jpg'],
     tipo: null, abordaje: null, injerto: null,
     postop: '3 años post op',
     desc: 'Rinoseptoplastia, 3 años post op. Existen varias técnicas para disminuir la proyección de la punta nasal. En este caso en particular descendí las cruras mediales y las suturé a la espina nasal del maxilar, dándole una forma natural a la base.'
+  },
+  /* ── CASO 22 · FALTA EL TEXTO DEL DR. ──────────────────────────────────
+     El Dr. mandó estas fotos por correo el 01/12/2026, sin descripción.
+     Es una cirugía primaria (lo dijo Lauti al pasar las fotos); el resto
+     de los campos van en null porque no los sabemos.
+
+     Las fotos conservan la letra con la que él las nombró; el orden del
+     array las acomoda como en el resto de la galería: frente, tres
+     cuartos, perfil, perfil sonriendo y base.
+
+     NO PUBLICAR hasta reemplazar el desc por el texto que mande el Dr.  */
+  {
+    id: 'caso-22',
+    titulo: 'Rinoplastia primaria',
+    fotos: ['Caso22a.jpg', 'Caso22c.jpg', 'Caso22d.jpg', 'Caso22e.jpg', 'Caso22b.jpg'],
+    tipo: 'primaria', abordaje: null, injerto: null,
+    postop: null,
+    desc: 'TEXTO PENDIENTE · El Dr. mandó estas fotos pero todavía no la descripción del caso.'
   }
 ];

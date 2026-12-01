@@ -237,12 +237,17 @@ p { font-size: clamp(0.93rem, 1.5vw, 1.05rem); color: var(--text-soft); line-hei
 }
 .nav.is-solid .nav__logo-name { color: var(--text); }
 
+/* Seis enlaces + logo + dos CTA entran justos: el gap se achica solo en
+   pantallas intermedias y los enlaces nunca parten en dos renglones
+   (pasaba con "El Doctor" al sumar "Enfoque"). */
 .nav__links {
   display: flex;
   align-items: center;
-  gap: 2rem;
+  flex-wrap: nowrap;
+  gap: clamp(1rem, 1.7vw, 2rem);
   list-style: none;
 }
+.nav__links li { white-space: nowrap; }
 .nav__links a {
   font-size: 0.85rem;
   font-weight: 500;
@@ -284,6 +289,18 @@ p { font-size: clamp(0.93rem, 1.5vw, 1.05rem); color: var(--text-soft); line-hei
 .nav__hamburger { display: none; flex-direction: column; gap: 5px; padding: 6px; }
 .nav__hamburger span { display: block; width: 22px; height: 2px; background: rgba(246,243,238,0.85); border-radius: 2px; transition: background 0.3s; }
 .nav.is-solid .nav__hamburger span { background: var(--text); }
+
+/* Entre 900 y 1150 px los seis enlaces y los dos botones ya no entran:
+   antes el nav lo "resolvía" partiendo los enlaces en dos renglones
+   (quedaba "El / Doctor"), ahora que no parten hay que hacer lugar.
+   Se saca primero el CTA fantasma "Ver galería", que es redundante con
+   el enlace "Casos" del propio menú. */
+@media (max-width: 1150px) {
+  .nav__logo-sub { display: none; }
+  .nav__cta--ghost { display: none; }
+  .nav__links { gap: 1.1rem; }
+  .nav__links a { font-size: 0.8rem; }
+}
 
 @media (max-width: 900px) {
   .nav__links { display: none; }
@@ -596,11 +613,40 @@ p { font-size: clamp(0.93rem, 1.5vw, 1.05rem); color: var(--text-soft); line-hei
 .ba-section .section-header p  { color: rgba(246,243,238,0.5); font-size: 0.87rem; margin: 0 auto; text-align: center; }
 .ba-section .section-kicker    { color: var(--gold-light); margin-bottom: 0.35rem; }
 
+/* Tres casos en la home (eran cuatro: se retiro el de rinoseptoplastia
+   secundaria). Con tres columnas en vez de cuatro cada antes/despues
+   se ve mas grande, que es como el Dr. pidio mostrarlos. */
+/* Cuatro en una sola fila, como estaba. No tocar: se probo en 2x2 y
+   queda enorme, obliga a scrollear para ver los cuatro y pierde el
+   golpe de vista, que es justo para lo que sirve esta seccion. */
 .ba-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 1rem;
   margin-top: 0.5rem;
+}
+
+/* Hueco del cuarto caso. PROVISORIO: no debe publicarse asi. */
+.ba-card--placeholder .ba-ph {
+  aspect-ratio: 3/4;
+  border: 2px dashed rgba(246,243,238,0.28);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-align: center;
+  padding: 1rem;
+  background: rgba(246,243,238,0.03);
+}
+.ba-ph__icon { font-size: 1.6rem; opacity: 0.5; }
+.ba-ph__text {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  line-height: 1.6;
+  color: rgba(246,243,238,0.55);
+  max-width: 16rem;
 }
 
 .ba-card {
@@ -912,14 +958,17 @@ p { font-size: clamp(0.93rem, 1.5vw, 1.05rem); color: var(--text-soft); line-hei
 .booking-info-item span  { font-size: 0.78rem; color: rgba(246,243,238,0.45); }
 
 /* ─── SERVICES ──────────────────────────────────────────────────────────── */
-#servicios { background: var(--bg); }
+#servicios { background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%); }
 
 /* La grilla es de SEIS columnas, no de tres, y cada card ocupa dos.
    Visualmente da exactamente lo mismo que 3 columnas (una card mide
    2 columnas + 1 gap = (ancho - 2 gaps) / 3, igual que antes), pero
-   permite colocar la última fila corrida media card, para que la card
-   suelta y el CTA de la galería queden centrados en vez de alineados
-   con las tres de arriba. Ver .service-card--fila-final. */
+   permite centrar bloques que no ocupan una fila entera corriéndolos
+   media card. Lo usa el CTA de la galería (.services-grid--cta).
+
+   La sección tiene DOS grupos (rinología y otorrino general), cada uno
+   con su encabezado y su propia .services-grid. El Dr. pidió separarlos
+   porque antes estaba todo mezclado y su especialidad es la nariz. */
 .services-grid {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
@@ -986,32 +1035,241 @@ p { font-size: clamp(0.93rem, 1.5vw, 1.05rem); color: var(--text-soft); line-hei
   line-height: 1.5;
 }
 
-/* Última fila: la card suelta en las columnas 2-3 y el CTA en las 4-5.
-   Quedan las dos centradas, separadas por un gap, y sin llegar a los
-   bordes que marcan las tres cards de la fila de arriba. */
-.services-grid > .service-card--fila-final { grid-column: 2 / span 2; }
+/* ─── Encabezado de cada grupo de servicios ─────────────────────────────
+   Alineado a la izquierda, no centrado como los .section-header: marca
+   que es un nivel más abajo y no compite con el título de la sección. */
+.service-group {
+  max-width: 44rem;
+  margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+.service-group + .services-grid { margin-bottom: 0; }
+.services-grid + .service-group { margin-top: clamp(2.75rem, 5vw, 4.5rem); }
+.service-group__title {
+  font-family: var(--serif-display);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 2.3vw, 1.65rem);
+  line-height: 1.25;
+  margin: 0.35rem 0 0.6rem;
+}
+.service-group__text {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--text-soft);
+}
+
+/* ─── Cards sin foto ───────────────────────────────────────────────────
+   Las tres de otorrino general van sin imagen a propósito: no hay
+   material fotográfico propio del Dr. para la consulta general y no
+   quisimos sumar más stock. Mantienen la misma caja 4:3 y el mismo
+   hover que las de foto, así la grilla no se rompe. */
+.service-card--texto {
+  background: linear-gradient(155deg, #274866 0%, var(--navy) 88%);
+}
+.service-card--texto::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--gold);
+  z-index: 2;
+}
+.service-card--texto .service-card__body { padding: 1.5rem 1.35rem; }
+.service-card__kicker {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 0.55rem;
+}
+
+/* ─── CTA a la galería ──────────────────────────────────────────────────
+   Cierra la sección en su propia fila, corrido media card para quedar
+   centrado respecto de las tres cards de arriba. */
+.services-grid--cta { margin-top: var(--gap); }
+.services-grid--cta > .services-cta {
+  grid-column: 2 / span 4;
+  min-height: 13rem;
+}
 
 @media (max-width: 900px) {
   /* Dos cards por fila: 4 columnas de las que cada card ocupa 2. */
   .services-grid { grid-template-columns: repeat(4, 1fr); }
-  .services-grid > .service-card--fila-final { grid-column: span 2; }
+  .services-grid--cta > .services-cta { grid-column: span 4; }
 }
 @media (max-width: 580px) {
   .services-grid { grid-template-columns: 1fr; }
-  .services-grid > .service-card,
-  .services-grid > .service-card--fila-final { grid-column: auto; }
+  .services-grid > .service-card { grid-column: auto; }
+  .services-grid--cta > .services-cta { grid-column: auto; min-height: 15rem; }
+}
+
+/* ─── ENFOQUE INTEGRAL ───────────────────────────────────────────────────
+   El contenido es un BORRADOR hasta que el Dr. mande su audio: ver el
+   comentario largo en index.html.
+
+   Va en navy, igual que el antes/después, porque es el diferencial del Dr.
+   (abordaje integral del paciente) y tiene que pesar visualmente. El texto
+   en navy usa los mismos niveles de opacidad que la .ba-section, así las
+   dos bandas oscuras de la página se leen igual. */
+/* Navy profundo y plano, igual que el trust-strip y el footer: la web no
+   usa degradados de fondo salvo el de #doctor, y meter uno acá la hacía
+   ver de otra web. El ritmo de la página se resuelve alternando las
+   secciones (esta en navy profundo, "En consulta" en hueso cálido,
+   "Filosofía estética" en navy medio), no degradando una sola. */
+.enfoque {
+  background: var(--bg-dark);
+  border-top: 1px solid rgba(176,118,74,0.22);
+}
+.enfoque .section-header h2 {
+  color: var(--text-light);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  margin-bottom: 0.4rem;
+}
+.enfoque .section-header p { color: rgba(246,243,238,0.55); font-size: 0.92rem; }
+.enfoque .section-kicker { color: var(--gold-light); }
+
+.enfoque-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+  align-items: start;
+}
+
+.enfoque__texto p {
+  color: rgba(246,243,238,0.72);
+  font-size: 0.93rem;
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+.enfoque__texto p:last-child { margin-bottom: 0; }
+.enfoque__texto strong { color: var(--gold-light); font-weight: 600; }
+/* Doble clase a propósito: tiene que ganarle a .enfoque__texto p. */
+.enfoque__texto .enfoque__lead {
+  font-family: var(--serif-display);
+  font-weight: 500;
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  line-height: 1.45;
+  color: #FFFFFF;
+  margin-bottom: 1.35rem;
+}
+
+.enfoque__dims-title {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 1rem;
+}
+.enfoque-dims {
+  list-style: none;
+  border-top: 1px solid var(--line-dark);
+}
+.enfoque-dim {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line-dark);
+}
+.enfoque-dim strong {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--text-light);
+  margin-bottom: 0.3rem;
+}
+.enfoque-dim span {
+  display: block;
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: rgba(246,243,238,0.6);
+}
+
+/* ─── EN CONSULTA ───────────────────────────────────────────────────────
+   Sección clara entre dos oscuras (#enfoque arriba, el FAQ abajo arranca
+   en blanco).
+
+   El encabezado y la lista comparten EL MISMO ancho (--consulta-w) y el
+   mismo centrado: antes el h2 vivía en 46rem y la lista en 58rem, así que
+   el título se salía por los costados de los puntos. Si se toca uno hay
+   que tocar el otro, o vuelve a descuadrarse. */
+.consulta {
+  background: var(--bg-2);
+  --consulta-w: 54rem;
+}
+.consulta .section-header {
+  max-width: var(--consulta-w);
+  margin-inline: auto;
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+.consulta .section-header h2 { font-size: clamp(1.35rem, 2.5vw, 1.9rem); }
+.consulta .section-header p {
+  font-size: 0.89rem;
+  line-height: 1.75;
+  max-width: 50ch;
+}
+.consulta-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem 2.5rem;
+  max-width: var(--consulta-w);
+  margin-inline: auto;
+}
+.consulta-item {
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(15,30,46,0.14);
+}
+.consulta-item__num {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--gold-dark);
+  margin-bottom: 0.4rem;
+}
+.consulta-item strong {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--text);
+  margin-bottom: 0.3rem;
+}
+.consulta-item span:not(.consulta-item__num) {
+  display: block;
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: var(--text-soft);
+}
+
+@media (max-width: 760px) {
+  .consulta-list { grid-template-columns: 1fr; gap: 1.25rem; }
+}
+
+@media (max-width: 860px) {
+  .enfoque-grid { grid-template-columns: 1fr; gap: 2.25rem; }
 }
 
 /* ─── ABOUT / DOCTOR ────────────────────────────────────────────────────── */
 #doctor {
-  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+  background: var(--bg);
 }
 
+/* align-items: center, no stretch. Con stretch la foto se estiraba al
+   alto de la columna de texto: si el texto era mas largo la foto se veia
+   recortada, y si se le ponia un tope quedaba un hueco debajo de ella que
+   se leia como padding de mas abajo de la seccion. Centrada y con
+   proporcion fija, el aire que sobra se reparte igual arriba y abajo. */
 .about-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: clamp(2.5rem, 6vw, 5rem);
-  align-items: stretch;
+  align-items: center;
 }
 
 .about__img-wrap {
@@ -1021,7 +1279,10 @@ p { font-size: clamp(0.93rem, 1.5vw, 1.05rem); color: var(--text-soft); line-hei
 }
 .about__img {
   width: 100%;
-  height: 100%;
+  /* Proporcion fija: el encuadre ya no depende de cuanto texto tenga la
+     bio al lado. 3/4 deja el mismo recorte que la version publicada. */
+  aspect-ratio: 3 / 4;
+  height: auto;
   object-fit: cover;
   object-position: top;
   border-radius: var(--radius-lg);
@@ -1066,7 +1327,20 @@ p { font-size: clamp(0.93rem, 1.5vw, 1.05rem); color: var(--text-soft); line-hei
      círculo que ambos navegadores resuelven a 0. Sin ancho y alto propios acá,
      la foto entera desaparece en mobile. aspect-ratio:1/1 calza además con el
      recorte real de la foto que usa esta sección (cuadrada). */
-  .about__img-wrap { width: 100%; max-width: 380px; aspect-ratio: 1/1; margin-inline: auto; }
+  /* El alto ya lo pone la propia foto con su aspect-ratio, asi que el
+     wrapper va en auto: si le dejamos 1/1 la foto (mas alta que ancha)
+     se le saldria por abajo. */
+  .about__img-wrap { width: 100%; max-width: 380px; aspect-ratio: auto; margin-inline: auto; }
+  /* Especificidad extra: la media query de 1200px viene despues en el
+     archivo y si no le ganaria a esta. */
+  .about__img-wrap .about__img { aspect-ratio: 1 / 1; }
+}
+
+/* Entre 800 y 1200 px las dos columnas se angostan y la foto, al tener
+   proporcion fija, queda bastante mas baja que el texto de al lado. Se la
+   estira un poco para que el aire sobrante no sea tanto. */
+@media (max-width: 1200px) {
+  .about__img { aspect-ratio: 5 / 8; }
 }
 
 @media (max-width: 700px) { .mitos-grid { grid-template-columns: 1fr; } }
@@ -1356,7 +1630,6 @@ p { font-size: clamp(0.93rem, 1.5vw, 1.05rem); color: var(--text-soft); line-hei
    levanta el contraste del título y del cobre del kicker sin salirse de
    la paleta. */
 .services-cta {
-  grid-column: 4 / span 2;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1421,5 +1694,4 @@ p { font-size: clamp(0.93rem, 1.5vw, 1.05rem); color: var(--text-soft); line-hei
 }
 .services-cta__btn:hover { background: var(--gold-dark); transform: translateY(-1px); }
 
-@media (max-width: 900px) { .services-cta { grid-column: span 2; } }
-@media (max-width: 580px) { .services-cta { grid-column: auto; min-height: 15rem; } }
+/* El grid-column del CTA ahora lo define .services-grid--cta, mas arriba. */

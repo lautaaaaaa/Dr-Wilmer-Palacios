@@ -10,13 +10,11 @@
       "ba-rinoplastia-despues.jpg",
       "ba-rinoseptoplastia-primaria-antes.jpg",
       "ba-rinoseptoplastia-primaria-despues.jpg",
-      "ba-rinoseptoplastia-secundaria-antes.jpg",
-      "ba-rinoseptoplastia-secundaria-despues.jpg",
       "ba-mentoplastia-antes.jpg",
       "ba-mentoplastia-despues.jpg"
     ],
     "origen": "Entregadas por el Dr. Palacios. Sin restricciones de licencia, no requieren atribución.",
-    "nota": "Los 8 antes/después son fotos de pacientes reales. Confirmar con él que tiene consentimiento para uso en la web antes de publicar (ver PENDIENTES.md, punto 2)."
+    "nota": "Los 6 antes/después son fotos de pacientes reales; el Dr. dijo en la llamada del 20/11/2026 que las publica él mismo en Instagram y Facebook y que no hay problema en usarlas. El par de rinoseptoplastia secundaria se retiró a pedido suyo el 01/12/2026 (ese caso se deformó al tercer año): quedó en ../_retirados-caso-secundaria/, fuera del repo. El 01/12/2026 el Dr. mandó por correo tres casos en alta resolución: dos ya estaban en la galería (caso-05 y caso-12) y sus fotos se reemplazaron por estas, que son las mismas tomas sin los recuadros recortados; el caso-12 ganó además una cuarta foto (base nasal). El tercer caso no estaba en la galería y se agregó como caso-22 (Caso22a-e.jpg), a la espera de que el Dr. mande su descripción."
   },
 
   "service-ultrasonica.jpg": {
