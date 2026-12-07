@@ -203,5 +203,25 @@ window.CASOS = [
     tipo: 'primaria', abordaje: null, injerto: null,
     postop: null,
     desc: 'TEXTO PENDIENTE · El Dr. mandó estas fotos pero todavía no la descripción del caso.'
+  },
+  /* ── CASO 23 · FALTA EL TEXTO DEL DR. ──────────────────────────────────
+     Fotos que mandó el Dr. por correo el 07/12/2026, sin una sola línea
+     de descripción: no dice si es primaria o secundaria, ni abordaje, ni
+     injerto, ni tiempo de post operatorio. Por eso va todo en null y el
+     título queda en genérico.
+
+     Él las nombró A1..A4; acá se renombraron a Caso23a..d respetando el
+     mismo orden que usa el resto de la galería: frente, tres cuartos,
+     perfil y base.
+
+     NO PUBLICAR hasta reemplazar el desc (y revisar título/tipo) con lo
+     que mande el Dr.                                                   */
+  {
+    id: 'caso-23',
+    titulo: 'Rinoplastia',
+    fotos: ['Caso23a.jpg', 'Caso23b.jpg', 'Caso23c.jpg', 'Caso23d.jpg'],
+    tipo: null, abordaje: null, injerto: null,
+    postop: null,
+    desc: 'TEXTO PENDIENTE · El Dr. mandó estas fotos pero todavía no la descripción del caso.'
   }
 ];
