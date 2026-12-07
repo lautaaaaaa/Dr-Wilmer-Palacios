@@ -828,36 +828,20 @@ p { font-size: clamp(0.93rem, 1.5vw, 1.05rem); color: var(--text-soft); line-hei
 .booking-day--selected { background: var(--gold) !important; color: #fff !important; border-color: var(--gold-dark) !important; font-weight: 700; }
 .booking-day--today   { border-color: var(--navy); font-weight: 700; }
 
-.booking-slots { margin-bottom: 1.25rem; }
-.booking-slots-label {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--text-soft);
-  margin-bottom: 0.6rem;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-}
-.booking-slots-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.45rem;
-}
-@media (min-width: 500px) { .booking-slots-grid { grid-template-columns: repeat(4, 1fr); } }
-
-.slot {
-  padding: 0.48rem 0.5rem;
-  border-radius: 7px;
+/* Confirmación del día elegido, en el lugar donde antes estaba la grilla de
+   horarios. Repite la fecha en palabras para que el paciente vea qué va a
+   decir el mensaje antes de abrir WhatsApp. */
+.booking-dia-elegido {
   font-size: 0.8rem;
-  font-weight: 500;
-  border: 1.5px solid var(--line);
-  background: var(--bg);
-  color: var(--text);
-  cursor: pointer;
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  font-weight: 600;
+  color: var(--gold-dark);
+  background: var(--gold-faint);
+  border: 1px solid rgba(176,118,74,0.22);
+  border-radius: 8px;
+  padding: 0.55rem 0.8rem;
+  margin-bottom: 0.7rem;
+  text-align: center;
 }
-.slot:hover { background: var(--gold-faint); border-color: var(--gold); color: var(--navy); }
-.slot--selected { background: var(--gold); border-color: var(--gold-dark); color: #fff; font-weight: 700; }
-.slot--busy { opacity: 0.35; cursor: not-allowed; text-decoration: line-through; }
 
 .booking-input {
   display: block;
@@ -887,6 +871,8 @@ p { font-size: clamp(0.93rem, 1.5vw, 1.05rem); color: var(--text-soft); line-hei
 }
 .booking-success p { color: var(--text); margin-bottom: 0.35rem; }
 .booking-success-sub { color: var(--text-soft); font-size: 0.88rem; }
+.booking-success-sub a { color: var(--gold-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.booking-confirm { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; }
 .booking-demo-label {
   font-size: 0.7rem; color: var(--text-mute); text-align: center;
   margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line);
@@ -958,7 +944,7 @@ p { font-size: clamp(0.93rem, 1.5vw, 1.05rem); color: var(--text-soft); line-hei
 .booking-info-item span  { font-size: 0.78rem; color: rgba(246,243,238,0.45); }
 
 /* ─── SERVICES ──────────────────────────────────────────────────────────── */
-#servicios { background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%); }
+#tratamientos { background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%); }
 
 /* La grilla es de SEIS columnas, no de tres, y cada card ocupa dos.
    Visualmente da exactamente lo mismo que 3 columnas (una card mide

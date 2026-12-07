@@ -2,7 +2,7 @@
    Dr. Wilmer Palacios Torrealba — Otorrinolaringología y Rinología
    Base: plantilla dental de la skill creador-de-webs (misma lógica que
    la web de la Dra. Elsa Sánchez). Sin WhatsApp: el Dr. no tiene número
-   público, así que el booking es solo una demo (ver initBookingCalendar).
+   público: el booking abre WhatsApp con el día elegido (initBookingCalendar).
    ════════════════════════════════════════════════════════════════════ */
 
 (function() {
@@ -126,8 +126,10 @@
     const monthLabel = query('#booking-month-label');
     const prevBtn = query('#booking-prev');
     const nextBtn = query('#booking-next');
-    const slotsWrap = query('#booking-slots');
     const formWrap = query('#booking-form-wrap');
+    const diaElegido = query('#booking-dia-elegido');
+    const nombreInput = query('#booking-name');
+    const waLink = query('#booking-wa-link');
     const form = query('#booking-form');
     const successWrap = query('#booking-success');
 
@@ -136,12 +138,28 @@
     const now = new Date();
     let currentMonth = now.getMonth();
     let currentYear = now.getFullYear();
-    let selectedDay = null;
+    let selectedDate = null;
 
     const monthNames = [
       'Enero','Febrero','Marzo','Abril','Mayo','Junio',
       'Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'
     ];
+    const dayNames = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+
+    // Numero del Dr. tal cual lo pasa WhatsApp: sin +, sin espacios ni guiones.
+    const WHATSAPP = '584142721587';
+
+    /* El mensaje lo escribe el paciente desde su propio WhatsApp; nosotros
+       solo lo dejamos redactado para que no tenga que pensarlo. */
+    const armarEnlace = () => {
+      if (!selectedDate) return 'https://wa.me/' + WHATSAPP;
+      const d = selectedDate;
+      const fecha = dayNames[d.getDay()] + ' ' + d.getDate() + ' de ' + monthNames[d.getMonth()].toLowerCase();
+      const nombre = nombreInput && nombreInput.value.trim();
+      let texto = 'Hola Dr. Wilmer, vengo de su página web y quisiera agendar una valoración para el ' + fecha + '.';
+      if (nombre) texto += ' Soy ' + nombre + '.';
+      return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(texto);
+    };
 
     const renderCalendar = () => {
       daysContainer.innerHTML = '';
@@ -183,10 +201,13 @@
             const prev = daysContainer.querySelector('.booking-day--selected');
             if (prev) prev.classList.remove('booking-day--selected');
             btn.classList.add('booking-day--selected');
-            selectedDay = d;
+            selectedDate = new Date(currentYear, currentMonth, d);
 
-            // Show slots
-            if (slotsWrap) slotsWrap.hidden = false;
+            if (diaElegido) {
+              diaElegido.textContent = 'Día elegido: ' + dayNames[selectedDate.getDay()] + ' ' +
+                d + ' de ' + monthNames[currentMonth].toLowerCase();
+            }
+            if (formWrap) formWrap.hidden = false;
           });
         }
 
@@ -198,8 +219,7 @@
     prevBtn.addEventListener('click', () => {
       currentMonth--;
       if (currentMonth < 0) { currentMonth = 11; currentYear--; }
-      selectedDay = null;
-      if (slotsWrap) slotsWrap.hidden = true;
+      selectedDate = null;
       if (formWrap) formWrap.hidden = true;
       renderCalendar();
     });
@@ -207,29 +227,24 @@
     nextBtn.addEventListener('click', () => {
       currentMonth++;
       if (currentMonth > 11) { currentMonth = 0; currentYear++; }
-      selectedDay = null;
-      if (slotsWrap) slotsWrap.hidden = true;
+      selectedDate = null;
       if (formWrap) formWrap.hidden = true;
       renderCalendar();
-    });
-
-    // Slot selection
-    queryAll('.slot:not(.slot--busy)').forEach(slot => {
-      slot.addEventListener('click', () => {
-        queryAll('.slot').forEach(s => s.classList.remove('slot--selected'));
-        slot.classList.add('slot--selected');
-        if (formWrap) formWrap.hidden = false;
-      });
     });
 
     if (form) {
       form.addEventListener('submit', (e) => {
         e.preventDefault();
+        const enlace = armarEnlace();
 
-        // Show success state — esto es solo una demo, no envía nada real.
+        /* El enlace se arma recién acá, con el submit todavía en curso, para
+           que el navegador lo cuente como acción del usuario y no lo bloquee
+           como popup. Si aun así lo bloquea, queda el enlace del cartel. */
+        window.open(enlace, '_blank', 'noopener');
+        if (waLink) waLink.href = enlace;
+
         if (successWrap) {
-          form.parentElement.hidden = true;
-          if (slotsWrap) slotsWrap.hidden = true;
+          formWrap.hidden = true;
           successWrap.hidden = false;
         }
       });

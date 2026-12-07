@@ -231,25 +231,28 @@
     visor.appendChild(angulos);
 
     // ── Info ──
+    /* Sin las píldoras de tipo/abordaje/injerto: repetían lo que ya dice el
+       título ("Rinoplastia secundaria con injerto costal" + "Secundaria" +
+       "Injerto costal") y no sumaban nada. Esa información sigue estando en
+       los filtros de arriba y en el lightbox. Lo que sí importa y antes
+       quedaba escondido entre ellas es el tiempo de post operatorio: ahora va
+       solo, arriba a la derecha, enfrentado al número de caso. */
     var info = el('div', 'caso__info');
-    info.appendChild(el('span', 'caso__num', numeroDe(caso)));
+
+    var encabezado = el('div', 'caso__encabezado');
+    encabezado.appendChild(el('span', 'caso__num', numeroDe(caso)));
+    if (caso.postop) encabezado.appendChild(el('span', 'caso__postop', caso.postop));
+    info.appendChild(encabezado);
+
     info.appendChild(el('h2', 'caso__titulo', caso.titulo));
 
-    var badges = badgesDe(caso);
-    if (badges.length || caso.postop) {
-      var meta = el('div', 'caso__meta');
-      badges.forEach(function(b) { meta.appendChild(el('span', 'caso__badge', b)); });
-      if (caso.postop) meta.appendChild(el('span', 'caso__badge caso__badge--postop', caso.postop));
-      info.appendChild(meta);
-    }
-
-    /* En la tarjeta va solo el primer párrafo, recortado por CSS a unas
-       pocas líneas: las descripciones del Dr. van de una línea a cinco
-       párrafos, y en una grilla eso descuadra todas las tarjetas. El texto
-       completo está en el lightbox. */
-    var trozos = parrafos(caso.desc);
+    /* La descripción va entera y corrida (los puntos y aparte pasan a punto
+       y seguido), recortada por CSS a una altura fija. Antes se pintaba solo
+       el primer párrafo, y como los del Dr. van de una línea a cinco, había
+       tarjetas con dos renglones al lado de otras con cuatro. El texto
+       completo, ya separado en párrafos, está en el lightbox. */
     var desc = el('div', 'caso__desc');
-    desc.appendChild(el('p', null, trozos[0]));
+    desc.appendChild(el('p', null, parrafos(caso.desc).join(' ')));
     info.appendChild(desc);
 
     var zoom = el('button', 'caso__zoom', 'Ver caso completo');
@@ -469,8 +472,8 @@
     lb.titulo.textContent = lbCaso.titulo;
 
     lb.meta.innerHTML = '';
+    if (lbCaso.postop) lb.meta.appendChild(el('span', 'lb__badge lb__badge--postop', lbCaso.postop));
     badgesDe(lbCaso).forEach(function(b) { lb.meta.appendChild(el('span', 'lb__badge', b)); });
-    if (lbCaso.postop) lb.meta.appendChild(el('span', 'lb__badge', lbCaso.postop));
 
     lb.desc.innerHTML = '';
     parrafos(lbCaso.desc).forEach(function(p) { lb.desc.appendChild(el('p', null, p)); });

@@ -275,14 +275,33 @@
 
 /* ── Texto del caso ── */
 .caso__info { padding-top: 0.9rem; display: flex; flex-direction: column; flex: 1; }
+/* Número de caso a la izquierda y post operatorio a la derecha, alineado con
+   el "Vista 1 de 4" del visor que queda justo encima. */
+.caso__encabezado {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.4rem;
+}
 .caso__num {
   font-family: var(--sans);
   font-size: 0.6rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--gold-dark);
-  display: block;
-  margin-bottom: 0.35rem;
+}
+.caso__postop {
+  margin-left: auto;
+  font-family: var(--sans);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--gold);
+  border-radius: 999px;
+  padding: 0.26rem 0.62rem;
+  white-space: nowrap;
 }
 .caso__titulo {
   font-family: var(--serif-display);
@@ -291,32 +310,23 @@
   line-height: 1.3;
   margin-bottom: 0.6rem;
 }
-.caso__meta { display: flex; flex-wrap: wrap; gap: 0.32rem; margin-bottom: 0.7rem; }
-.caso__badge {
-  font-family: var(--sans);
-  font-size: 0.62rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--text-soft);
-  background: var(--gold-faint);
-  border: 1px solid rgba(176,118,74,0.22);
-  border-radius: 999px;
-  padding: 0.22rem 0.55rem;
-}
-.caso__badge--postop { background: rgba(15,30,46,0.05); border-color: var(--line); }
-
-/* Recorte a 4 líneas para que todas las tarjetas midan parecido.
+/* Recorte a 3 líneas exactas. El min-height reserva las tres aunque el texto
+   sea más corto (hay casos del Dr. de una sola frase): así el "Ver caso
+   completo" arranca a la misma altura en todas las tarjetas de la fila.
    -webkit-line-clamp sigue siendo la forma que entienden todos los
    navegadores; el estándar `line-clamp` va al lado para el futuro. */
 .caso__desc p {
+  --caso-desc-lineas: 3;
+  --caso-desc-alto: 1.7;
   font-size: 0.83rem;
-  line-height: 1.7;
+  line-height: var(--caso-desc-alto);
   color: var(--text-soft);
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 4;
-  line-clamp: 4;
+  -webkit-line-clamp: var(--caso-desc-lineas);
+  line-clamp: var(--caso-desc-lineas);
   overflow: hidden;
+  min-height: calc(var(--caso-desc-lineas) * var(--caso-desc-alto) * 1em);
 }
 
 .caso__zoom {
@@ -477,6 +487,14 @@
   border: 1px solid var(--line-dark);
   border-radius: 999px;
   padding: 0.25rem 0.62rem;
+}
+.lb__badge--postop {
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--gold);
+  border-color: var(--gold);
 }
 .lb__desc p {
   font-size: 0.84rem; line-height: 1.75;
