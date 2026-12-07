@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261207" />
+  <link rel="stylesheet" href="styles.css?v=20261207b" />
   <!-- Isotipo del Dr. (la nariz) sobre el crema de la marca: el PNG suelto es
        azul sobre transparente y se perdía en las pestañas en modo oscuro. -->
   <link rel="icon" type="image/png" href="assets/img/favicon.png" />
@@ -34,7 +34,6 @@
           <li><a href="#doctor">El Doctor</a></li>
           <li><a href="#enfoque">Enfoque</a></li>
           <li><a href="#resultados">Resultados</a></li>
-          <li><a href="casos.html">Casos</a></li>
           <li><a href="#ubicacion">Ubicación</a></li>
         </ul>
         <div class="nav__actions">
@@ -340,37 +339,55 @@
         <p class="service-group__text">Además de la nariz atiendo consulta de otorrinolaringología. El oído lo evalúo y lo trato, pero no lo opero: la cirugía que hago es nasal, de amígdalas y de garganta.</p>
       </div>
       <div class="services-grid">
-        <div class="service-card service-card--texto">
+        <!-- Oído, nariz y garganta -->
+        <div class="service-card">
+          <div class="service-card__img">
+            <img src="assets/img/service-orl-consulta.jpg" alt="Consulta de oído, nariz y garganta" loading="lazy" />
+          </div>
           <div class="service-card__body">
-            <span class="service-card__kicker">Consulta</span>
             <h4 class="service-card__title">Oído, nariz y garganta</h4>
             <p class="service-card__desc">Evaluación y tratamiento de los cuadros de otorrinolaringología. El oído se evalúa y se trata; no se opera.</p>
           </div>
         </div>
-        <div class="service-card service-card--texto">
+        <!-- Amígdalas y garganta -->
+        <div class="service-card">
+          <div class="service-card__img">
+            <img src="assets/img/service-amigdalas.jpg" alt="Cirugía de amígdalas y garganta" loading="lazy" />
+          </div>
           <div class="service-card__body">
-            <span class="service-card__kicker">Cirugía</span>
             <h4 class="service-card__title">Amígdalas y garganta</h4>
             <p class="service-card__desc">Cirugía de amígdalas y de garganta cuando el cuadro clínico lo indica.</p>
           </div>
         </div>
-        <div class="service-card service-card--texto">
+        <!-- Toxina botulínica -->
+        <div class="service-card">
+          <div class="service-card__img">
+            <img src="assets/img/service-toxina.jpg" alt="Aplicación de toxina botulínica" loading="lazy" />
+          </div>
           <div class="service-card__body">
-            <span class="service-card__kicker">Tratamiento</span>
             <h4 class="service-card__title">Toxina botulínica</h4>
             <p class="service-card__desc">Uso estético, y también para la disfunción de la articulación temporomandibular por bruxismo.</p>
           </div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <!-- CTA A LA GALERÍA: cierra la sección en su propia fila, centrado -->
-      <div class="services-grid services-grid--cta">
-        <div class="services-cta reveal">
-          <span class="services-cta__kicker">Casos reales</span>
-          <p class="services-cta__title">Vea el trabajo, no solo la descripción</p>
-          <p class="services-cta__text">Una variedad de casos documentados en varias proyecciones, con el tiempo de postoperatorio de cada foto.</p>
-          <a href="casos.html" class="services-cta__btn">Ver galería de casos</a>
+  <!-- ════ FRANJA A LA GALERÍA ════
+       Antes era un recuadro más dentro de la grilla de tratamientos y se
+       leía como un tratamiento más. Ahora es su propia franja a todo el
+       ancho, oscura, entre el crema con el que termina Tratamientos y el
+       blanco con el que arranca El Doctor: corta la página y se ve.
+       Va baja a propósito, más o menos el alto que tenía el recuadro. -->
+  <section class="cta-galeria" aria-label="Galería de casos">
+    <div class="container">
+      <div class="cta-galeria__inner reveal">
+        <div class="cta-galeria__texto">
+          <span class="cta-galeria__kicker">Casos reales</span>
+          <p class="cta-galeria__title">Vea el trabajo, no solo la descripción</p>
+          <p class="cta-galeria__text">Una variedad de casos documentados en varias proyecciones, con el tiempo de postoperatorio de cada foto.</p>
         </div>
+        <a href="casos.html" class="cta-galeria__btn">Ver galería de casos</a>
       </div>
     </div>
   </section>
@@ -643,8 +660,8 @@
     </div>
   </footer>
 
-  <script defer src="lib/gsap.min.js?v=20261207"></script>
-  <script defer src="lib/ScrollTrigger.min.js?v=20261207"></script>
-  <script defer src="main.js?v=20261207"></script>
+  <script defer src="lib/gsap.min.js?v=20261207b"></script>
+  <script defer src="lib/ScrollTrigger.min.js?v=20261207b"></script>
+  <script defer src="main.js?v=20261207b"></script>
 </body>
 </html>
