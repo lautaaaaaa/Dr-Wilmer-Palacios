@@ -638,15 +638,19 @@ p { font-size: clamp(0.93rem, 1.5vw, 1.05rem); color: var(--text-soft); line-hei
   text-transform: uppercase;
   color: rgba(246,243,238,0.6);
   text-align: center;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
+  /* En bloque, no en flex: con flex el rombo es un item aparte, asi que
+     cuando la etiqueta no entra en una linea (pantallas medianas, donde
+     "Rinoseptoplastia secundaria" se parte en dos) queda centrado
+     verticalmente contra el borde de la tarjeta y se lee como si fuera
+     del slider de al lado. Inline sigue al texto. */
+  display: block;
 }
 .ba-card__label::before {
   content: '✦';
   font-size: 0.5rem;
   color: var(--gold);
+  margin-right: 0.4rem;
+  vertical-align: 0.15em;
 }
 
 .ba-slider {
