@@ -626,29 +626,6 @@ p { font-size: clamp(0.93rem, 1.5vw, 1.05rem); color: var(--text-soft); line-hei
   margin-top: 0.5rem;
 }
 
-/* Hueco del cuarto caso. PROVISORIO: no debe publicarse asi. */
-.ba-card--placeholder .ba-ph {
-  aspect-ratio: 3/4;
-  border: 2px dashed rgba(246,243,238,0.28);
-  border-radius: var(--radius-md);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  text-align: center;
-  padding: 1rem;
-  background: rgba(246,243,238,0.03);
-}
-.ba-ph__icon { font-size: 1.6rem; opacity: 0.5; }
-.ba-ph__text {
-  font-family: var(--sans);
-  font-size: 0.72rem;
-  line-height: 1.6;
-  color: rgba(246,243,238,0.55);
-  max-width: 16rem;
-}
-
 .ba-card {
   display: flex;
   flex-direction: column;

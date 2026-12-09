@@ -1,6 +1,5 @@
 {
   "_nota": "Procedencia de las imagenes usadas en la web. Las fotos de servicios siguen siendo stock provisional; el resto ya es material propio del Dr. Palacios.",
-
   "_fotos_propias_del_dr": {
     "archivos": [
       "hero.jpg",
@@ -14,9 +13,8 @@
       "ba-mentoplastia-despues.jpg"
     ],
     "origen": "Entregadas por el Dr. Palacios. Sin restricciones de licencia, no requieren atribución.",
-    "nota": "Los 6 antes/después son fotos de pacientes reales; el Dr. dijo en la llamada del 20/11/2026 que las publica él mismo en Instagram y Facebook y que no hay problema en usarlas. El par de rinoseptoplastia secundaria se retiró a pedido suyo el 01/12/2026 (ese caso se deformó al tercer año): quedó en ../_retirados-caso-secundaria/, fuera del repo. El 01/12/2026 el Dr. mandó por correo tres casos en alta resolución: dos ya estaban en la galería (caso-05 y caso-12) y sus fotos se reemplazaron por estas, que son las mismas tomas sin los recuadros recortados; el caso-12 ganó además una cuarta foto (base nasal). El tercer caso no estaba en la galería y se agregó como caso-22 (Caso22a-e.jpg), a la espera de que el Dr. mande su descripción. El 07/12/2026 mandó un segundo correo con tres casos más (los nombró A1-A4, B1-B4 y C1-C4): el B ya era el caso-05 y el C ya era el caso-13. Aun así se reemplazaron las fotos de esos dos casos por estas, porque son los archivos originales que mandó el Dr. y las que estaban publicadas eran recortes sacados de Facebook: el caso-13 pasó de 1025x613 px (con la franja blanca entre el antes y el después) a 1988x1325 px sin franja, y el caso-05 de 1920x1279 px a 1988x1325 px. El A no estaba en la galería y se agregó como caso-23 (Caso23a-d.jpg), también sin descripción."
+    "nota": "Los 6 antes/después son fotos de pacientes reales; el Dr. dijo en la llamada del 20/11/2026 que las publica él mismo en Instagram y Facebook y que no hay problema en usarlas. El par de rinoseptoplastia secundaria se retiró a pedido suyo el 01/12/2026 (ese caso se deformó al tercer año): quedó en ../_retirados-caso-secundaria/, fuera del repo. El 01/12/2026 el Dr. mandó por correo tres casos en alta resolución: dos ya estaban en la galería (caso-05 y caso-12) y sus fotos se reemplazaron por estas, que son las mismas tomas sin los recuadros recortados; el caso-12 ganó además una cuarta foto (base nasal). El tercer caso no estaba en la galería y se agregó como caso-22 (Caso22a-e.jpg), a la espera de que el Dr. mande su descripción. El 07/12/2026 mandó un segundo correo con tres casos más (los nombró A1-A4, B1-B4 y C1-C4): el B ya era el caso-05 y el C ya era el caso-13. Aun así se reemplazaron las fotos de esos dos casos por estas, porque son los archivos originales que mandó el Dr. y las que estaban publicadas eran recortes sacados de Facebook: el caso-13 pasó de 1025x613 px (con la franja blanca entre el antes y el después) a 1988x1325 px sin franja, y el caso-05 de 1920x1279 px a 1988x1325 px. El A no estaba en la galería y se agregó como caso-23 (Caso23a-d.jpg), también sin descripción. El 09/12/2026, por WhatsApp, el Dr. pidió bajar el caso de rinoseptoplastia primaria a 4 meses (\"no la pongas hasta que te mande fotos nuevas post op\"): era el caso-06 y sus cuatro fotos quedaron en ../_retirados-caso-primaria-4meses/, fuera del repo, con el texto en su LEEME.md. Al sacarlo, toda la galería corrió un número (el viejo 07 pasó a 06, y así hasta el final), de modo que quedó de 01 a 21 sin huecos: el viejo caso-22 es ahora el 20 y el viejo 23 es el 21, que ese mismo día recibió su descripción del Dr. Además, los antes/después 2, 3 y 4 de la portada se rehicieron a partir de las fotos de perfil de los casos 12, 11 y 05: cada foto suya ya trae el antes a la izquierda y el después a la derecha, así que se partieron por la mitad y se redujeron a 720 px de ancho (ba-caso12/11/05-antes|despues.jpg). Los pares ba-rinoseptoplastia-primaria-* (el caso retirado) y ba-mentoplastia-* (procedimiento que el Dr. no realiza: lo hace el cirujano maxilofacial) salieron de assets/img a ../_retirados-caso-primaria-4meses/ y ../_retirados-mentoplastia/, fuera del repo."
   },
-
   "service-ultrasonica.jpg": {
     "title": "Medical surgery, healthcare photo",
     "creator": "rawpixel",
@@ -26,7 +24,6 @@
     "source_url": "https://www.rawpixel.com/image/6022412/photo-image-public-domain-person-doctor",
     "atribucion_requerida": false
   },
-
   "service-orl.jpg": {
     "title": "Clinician examining a patient's ear with an otoscope",
     "creator": "Centers for Disease Control and Prevention (Public Health Image Library)",
@@ -36,7 +33,6 @@
     "source_url": "https://www.rawpixel.com/image/2288500/free-photo-image-ear-doctor-checkup",
     "atribucion_requerida": false
   },
-
   "_stock_reutilizado_de_proyecto_propio": {
     "archivos": [
       "service-orl-consulta.jpg",

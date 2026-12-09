@@ -68,125 +68,117 @@ window.CASOS = [
   },
   {
     id: 'caso-06',
-    titulo: 'Rinoseptoplastia primaria',
-    fotos: ['Caso06a.jpg', 'Caso06b.jpg', 'Caso06c.jpg', 'Caso06d.jpg'],
-    tipo: 'primaria', abordaje: null, injerto: null,
-    postop: '4 meses post op',
-    desc: 'Rinoseptoplastia primaria a sus 4 meses post op.\nAcuérdense de que la nariz cicatriza en un porcentaje alto a los 2 o 3 años, y todavía a los 5 años podemos ver mínimos cambios fotográficos. Por lo tanto siempre hay que esperar, para proveerle resultados definitivos a nuestros pacientes. El seguimiento fotográfico durante ese tiempo es muy importante.'
-  },
-  {
-    id: 'caso-07',
     titulo: 'Rinoseptoplastia',
-    fotos: ['Caso07a.jpg', 'Caso07b.jpg', 'Caso07c.jpg', 'Caso07d.jpg'],
+    fotos: ['Caso06a.jpg', 'Caso06b.jpg', 'Caso06c.jpg', 'Caso06d.jpg'],
     tipo: null, abordaje: null, injerto: null,
     postop: null,
     desc: 'Los objetivos principales de una rinoseptoplastia son:\n1 · Optimizar la función nasal.\n2 · Crear una apariencia natural acorde a los deseos del paciente y a lo que uno sugiera que ayude en su armonía facial.\n3 · Proveer resultados satisfactorios a largo plazo, ya que la nariz cicatriza muy lentamente. Para ello, el seguimiento fotográfico por más de 3 años es muy importante.'
   },
   {
-    id: 'caso-08',
+    id: 'caso-07',
     titulo: 'Rinoplastia primaria estructural',
-    fotos: ['Caso08a.jpg', 'Caso08b.jpg', 'Caso08c.jpg', 'Caso08d.jpg'],
+    fotos: ['Caso07a.jpg', 'Caso07b.jpg', 'Caso07c.jpg', 'Caso07d.jpg'],
     tipo: 'primaria', abordaje: null, injerto: null,
     postop: '3 años post op',
     desc: 'Rinoplastia primaria estructural. Antes y después, 3 años postoperatorio.'
   },
   {
-    id: 'caso-09',
+    id: 'caso-08',
     titulo: 'Rinoseptoplastia primaria por abordaje externo',
-    fotos: ['Caso09a.jpg', 'Caso09b.jpg', 'Caso09c.jpg', 'Caso09d.jpg'],
+    fotos: ['Caso08a.jpg', 'Caso08b.jpg', 'Caso08c.jpg', 'Caso08d.jpg'],
     tipo: 'primaria', abordaje: 'abierto', injerto: null,
     postop: '2 años post op',
     desc: 'Rinoseptoplastia primaria por abordaje externo, 2 años post op.\nLlevar un registro fotográfico de nuestros pacientes antes de la cirugía y después, en las diferentes proyecciones (frente, perfil, 3/4 o perfil selfie y base), es importante para ver la evolución de nuestro trabajo por mínimo 2 años. Así podremos saber nuestros verdaderos resultados y poder corregir detalles de ser necesario, lo que nos permite proveerle resultados satisfactorios a largo plazo.\nVer resultados inmediatos después de la cirugía nos dice un porcentaje de cómo quedó la cirugía, pero el verdadero resultado lo dará el tiempo.'
   },
   {
-    id: 'caso-10',
+    id: 'caso-09',
     titulo: 'Resultado natural',
-    fotos: ['Caso10a.jpg', 'Caso10b.jpg', 'Caso10c.jpg', 'Caso10d.jpg'],
+    fotos: ['Caso09a.jpg', 'Caso09b.jpg', 'Caso09c.jpg', 'Caso09d.jpg'],
     tipo: null, abordaje: null, injerto: null,
     postop: 'Septiembre 2024',
     desc: 'Resultado natural.'
   },
   {
-    id: 'caso-11',
+    id: 'caso-10',
     titulo: 'Rinoseptoplastia primaria ultrasónica',
-    fotos: ['Caso11a.jpg', 'Caso11b.jpg', 'Caso11c.jpg', 'Caso11d.jpg'],
+    fotos: ['Caso10a.jpg', 'Caso10b.jpg', 'Caso10c.jpg', 'Caso10d.jpg'],
     tipo: 'primaria', abordaje: null, injerto: null,
     postop: '2024',
     desc: 'Rinoseptoplastia primaria ultrasónica. Servicio de Otorrinolaringología, Centro Médico Docente La Trinidad, Caracas, 2024.'
   },
   {
-    id: 'caso-12',
+    id: 'caso-11',
     titulo: 'Rinoseptoplastia secundaria',
-    fotos: ['Caso12a.jpg', 'Caso12b.jpg', 'Caso12c.jpg', 'Caso12d.jpg'],
+    fotos: ['Caso11a.jpg', 'Caso11b.jpg', 'Caso11c.jpg', 'Caso11d.jpg'],
     tipo: 'secundaria', abordaje: null, injerto: null,
     postop: '2 años post op',
     desc: 'Rinoseptoplastia secundaria, 2 años post op.\nBuscar resultados naturales en narices ya operadas, donde las estructuras ya fueron modificadas, es el objetivo que deseamos conseguir, y que se mantengan en el tiempo hasta que termine la cicatrización.'
   },
   {
-    id: 'caso-13',
+    id: 'caso-12',
     titulo: 'Rinoseptoplastia primaria',
-    fotos: ['Caso13a.jpg', 'Caso13b.jpg', 'Caso13c.jpg', 'Caso13d.jpg'],
+    fotos: ['Caso12a.jpg', 'Caso12b.jpg', 'Caso12c.jpg', 'Caso12d.jpg'],
     tipo: 'primaria', abordaje: null, injerto: null,
     postop: '2 años post op',
     desc: 'Rinoseptoplastia primaria, 2 años post op.\nLos cambios que vemos desde las diferentes proyecciones: empezando desde la base nasal, donde buscamos esa triangularidad de la punta nasal cuando la nariz es de forma bulbosa (siempre que el grosor de la piel lo permita); un perfil recto donde la punta le gane al dorso en altura, dándole naturalidad; una foto de tres cuartos (perfil social) donde la línea ceja, dorso y punta presenta una continuidad suave y delicada; y en la proyección de frente vemos cómo se afinó la punta.\nLo que se busca al realizar este tipo de cirugía es proveer resultados satisfactorios a largo plazo en las diferentes proyecciones fotográficas. La espera de dos años como mínimo es importante para tomar dichas fotos y ver resultados definitivos.'
   },
   {
-    id: 'caso-14',
+    id: 'caso-13',
     titulo: 'Rinoseptoplastia primaria con técnica Let Down',
-    fotos: ['Caso14a.jpg', 'Caso14b.jpg', 'Caso14c.jpg', 'Caso14d.jpg'],
+    fotos: ['Caso13a.jpg', 'Caso13b.jpg', 'Caso13c.jpg', 'Caso13d.jpg'],
     tipo: 'primaria', abordaje: 'cerrado', injerto: null,
     postop: '2 años post op',
     desc: 'Rinoseptoplastia primaria, 2 años post op. Se realizó un abordaje cerrado y se practicó la técnica de Let Down, con el fin de hacer un descenso del dorso nasal dejando un dorso recto normal masculino, ampliando las fosas nasales en sentido lateral, permitiendo la corrección del septum nasal y la apertura de las válvulas nasales internas. La piel de los párpados inferiores regresa relajadamente, permitiendo el cierre del párpado inferior: como pueden apreciar, los ojos ya tienen un aspecto más normal.\nEstos son los casos donde lo funcional es estético. Aunque al paciente solo le interesaba una buena respiración nasal, el cambio estético debía realizarse para dicho fin. La respiración es nasal, no bucal.\nCon el tiempo el paciente puede experimentar una mejora en el avance del mentón, al volver a tener una deglución típica o normal. Por eso sugiero, antes de hacerle una mentoplastia de avance, dejar unos dos años de observación, y más aún si son personas jóvenes.'
   },
   {
-    id: 'caso-15',
+    id: 'caso-14',
     titulo: 'Rinoseptoplastia primaria en nariz torcida',
-    fotos: ['Caso15a.jpg', 'Caso15b.jpg', 'Caso15c.jpg', 'Caso15d.jpg'],
+    fotos: ['Caso14a.jpg', 'Caso14b.jpg', 'Caso14c.jpg', 'Caso14d.jpg'],
     tipo: 'primaria', abordaje: null, injerto: null,
     postop: '2 años post op',
     desc: 'Rinoseptoplastia primaria. La nariz torcida es el gran reto para cualquier cirujano de nariz: lograr, con las diferentes técnicas quirúrgicas, alinear la pirámide nasal y que esos resultados perduren en el tiempo. 2 años post op.'
   },
   {
-    id: 'caso-16',
+    id: 'caso-15',
     titulo: 'Rinoseptoplastia primaria',
-    fotos: ['Caso16a.jpg', 'Caso16b.jpg', 'Caso16c.jpg', 'Caso16d.jpg'],
+    fotos: ['Caso15a.jpg', 'Caso15b.jpg', 'Caso15c.jpg', 'Caso15d.jpg'],
     tipo: 'primaria', abordaje: null, injerto: null,
     postop: '2 años post op',
     desc: 'Rinoseptoplastia primaria, 2 años post op, creando un resultado satisfactorio a largo plazo.'
   },
   {
-    id: 'caso-17',
+    id: 'caso-16',
     titulo: 'Rinoseptoplastia',
-    fotos: ['Caso17a.jpg', 'Caso17b.jpg', 'Caso17c.jpg', 'Caso17d.jpg', 'Caso17e.jpg'],
+    fotos: ['Caso16a.jpg', 'Caso16b.jpg', 'Caso16c.jpg', 'Caso16d.jpg', 'Caso16e.jpg'],
     tipo: null, abordaje: null, injerto: null,
     postop: null,
     desc: 'Yo siempre busco, al realizar una rinoseptoplastia, tres objetivos:\n1 · Optimizar la función nasal.\n2 · Buscar resultados estéticos acorde a los deseos del paciente y a lo que el cirujano sugiera.\n3 · Proveer resultados satisfactorios a largo plazo (mínimo a 2 años).'
   },
   {
-    id: 'caso-18',
+    id: 'caso-17',
     titulo: 'Rinoseptoplastia primaria y mentoplastia',
-    fotos: ['Caso18a.jpg', 'Caso18b.jpg'],
+    fotos: ['Caso17a.jpg', 'Caso17b.jpg'],
     tipo: 'primaria', abordaje: null, injerto: null,
     postop: null,
     desc: 'Rinoseptoplastia primaria y mentoplastia, buscando armonía en los tercios faciales. Trabajo en equipo.'
   },
   {
-    id: 'caso-19',
+    id: 'caso-18',
     titulo: 'Rinoseptoplastia secundaria',
-    fotos: ['Caso19a.jpg', 'Caso19b.jpg', 'Caso19c.jpg', 'Caso19d.jpg'],
+    fotos: ['Caso18a.jpg', 'Caso18b.jpg', 'Caso18c.jpg', 'Caso18d.jpg'],
     tipo: 'secundaria', abordaje: null, injerto: null,
     postop: '4 años post op',
     desc: 'Rinoseptoplastia secundaria, 4 años post op, buscando naturalidad en el resultado a largo plazo.'
   },
   {
-    id: 'caso-21',
+    id: 'caso-19',
     titulo: 'Rinoseptoplastia con descenso de la punta nasal',
-    fotos: ['Caso21a.jpg', 'Caso21b.jpg', 'Caso21c.jpg', 'Caso21d.jpg'],
+    fotos: ['Caso19a.jpg', 'Caso19b.jpg', 'Caso19c.jpg', 'Caso19d.jpg'],
     tipo: null, abordaje: null, injerto: null,
     postop: '3 años post op',
     desc: 'Rinoseptoplastia, 3 años post op. Existen varias técnicas para disminuir la proyección de la punta nasal. En este caso en particular descendí las cruras mediales y las suturé a la espina nasal del maxilar, dándole una forma natural a la base.'
   },
-  /* ── CASO 22 · FALTA EL TEXTO DEL DR. ──────────────────────────────────
+  /* ── CASO 20 · FALTA EL TEXTO DEL DR. ──────────────────────────────────
      El Dr. mandó estas fotos por correo el 01/12/2026, sin descripción.
      Es una cirugía primaria (lo dijo Lauti al pasar las fotos); el resto
      de los campos van en null porque no los sabemos.
@@ -197,31 +189,27 @@ window.CASOS = [
 
      NO PUBLICAR hasta reemplazar el desc por el texto que mande el Dr.  */
   {
-    id: 'caso-22',
+    id: 'caso-20',
     titulo: 'Rinoplastia primaria',
-    fotos: ['Caso22a.jpg', 'Caso22c.jpg', 'Caso22d.jpg', 'Caso22e.jpg', 'Caso22b.jpg'],
+    fotos: ['Caso20a.jpg', 'Caso20c.jpg', 'Caso20d.jpg', 'Caso20e.jpg', 'Caso20b.jpg'],
     tipo: 'primaria', abordaje: null, injerto: null,
     postop: null,
     desc: 'TEXTO PENDIENTE · El Dr. mandó estas fotos pero todavía no la descripción del caso.'
   },
-  /* ── CASO 23 · FALTA EL TEXTO DEL DR. ──────────────────────────────────
-     Fotos que mandó el Dr. por correo el 07/12/2026, sin una sola línea
-     de descripción: no dice si es primaria o secundaria, ni abordaje, ni
-     injerto, ni tiempo de post operatorio. Por eso va todo en null y el
-     título queda en genérico.
+  /* ── CASO 21 ───────────────────────────────────────────────────────────
+     Fotos que mandó el Dr. por correo el 07/12/2026 (él las nombró A1..A4;
+     acá van en el orden del resto de la galería: frente, tres cuartos,
+     perfil y base). El texto lo mandó por WhatsApp el 07/12/2026 a las
+     23:30 y va tal cual, sin los emojis con los que encabezó el mensaje.
 
-     Él las nombró A1..A4; acá se renombraron a Caso23a..d respetando el
-     mismo orden que usa el resto de la galería: frente, tres cuartos,
-     perfil y base.
-
-     NO PUBLICAR hasta reemplazar el desc (y revisar título/tipo) con lo
-     que mande el Dr.                                                   */
+     La mentoplastia la hizo el cirujano maxilofacial, no el Dr. Palacios:
+     eso queda explícito en el texto y no se toca.                       */
   {
-    id: 'caso-23',
-    titulo: 'Rinoplastia',
-    fotos: ['Caso23a.jpg', 'Caso23b.jpg', 'Caso23c.jpg', 'Caso23d.jpg'],
-    tipo: null, abordaje: null, injerto: null,
-    postop: null,
-    desc: 'TEXTO PENDIENTE · El Dr. mandó estas fotos pero todavía no la descripción del caso.'
+    id: 'caso-21',
+    titulo: 'Rinoseptoplastia estructural · armonía facial a 2 años',
+    fotos: ['Caso21a.jpg', 'Caso21b.jpg', 'Caso21c.jpg', 'Caso21d.jpg'],
+    tipo: 'primaria', abordaje: null, injerto: null,
+    postop: '2 años post op',
+    desc: 'Paciente con secuelas de respiración bucal, piel gruesa y retrognatia, con inconformidad por el desequilibrio entre los tercios faciales.\nPara lograr un resultado natural, funcional y estable en el tiempo, se combinó una rinoseptoplastia estructural —fundamental en pieles gruesas y vía aérea nasal— con una mentoplastia realizada junto al cirujano maxilofacial Dr. Paul Maurette, equilibrando el perfil y el tercio inferior del rostro.\nA los 2 años de evolución, se aprecia mayor armonía facial y un contorno más equilibrado una vez completado el asentamiento de los tejidos.\nLos resultados pueden variar según cada paciente.'
   }
 ];

@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261207b" />
+  <link rel="stylesheet" href="styles.css?v=20261209a" />
   <!-- Isotipo del Dr. (la nariz) sobre el crema de la marca: el PNG suelto es
        azul sobre transparente y se perdía en las pestañas en modo oscuro. -->
   <link rel="icon" type="image/png" href="assets/img/favicon.png" />
@@ -112,7 +112,6 @@
       <div class="section-header">
         <span class="section-kicker">Casos reales</span>
         <h2 id="ba-title">Antes y después</h2>
-        <p>Rinoplastia, rinoseptoplastia primaria y mentoplastia.</p>
       </div>
       <div class="ba-grid">
         <!-- SLIDER 1 -->
@@ -129,8 +128,8 @@
         <!-- SLIDER 2 -->
         <div class="ba-card">
           <div class="ba-slider" data-slider="2" role="img" aria-label="Antes y después de rinoseptoplastia primaria">
-            <div class="ba-slider__before"><img src="assets/img/ba-rinoseptoplastia-primaria-antes.jpg" alt="Antes de rinoseptoplastia primaria" loading="lazy" /></div>
-            <div class="ba-slider__after" id="ba-after-2"><img src="assets/img/ba-rinoseptoplastia-primaria-despues.jpg" alt="Después de rinoseptoplastia primaria" loading="lazy" /></div>
+            <div class="ba-slider__before"><img src="assets/img/ba-caso12-antes.jpg" alt="Antes de rinoseptoplastia primaria" loading="lazy" /></div>
+            <div class="ba-slider__after" id="ba-after-2"><img src="assets/img/ba-caso12-despues.jpg" alt="Después de rinoseptoplastia primaria" loading="lazy" /></div>
             <div class="ba-slider__handle" id="ba-handle-2" aria-hidden="true"><div class="ba-slider__btn"><span class="ba-slider__arrow" aria-hidden="true">‹›</span></div></div>
             <span class="ba-slider__tag ba-slider__tag--before" aria-hidden="true">Antes</span>
             <span class="ba-slider__tag ba-slider__tag--after" aria-hidden="true">Después</span>
@@ -139,30 +138,25 @@
         </div>
         <!-- SLIDER 3 -->
         <div class="ba-card">
-          <div class="ba-slider" data-slider="3" role="img" aria-label="Antes y después de mentoplastia">
-            <div class="ba-slider__before"><img src="assets/img/ba-mentoplastia-antes.jpg" alt="Antes de mentoplastia" loading="lazy" /></div>
-            <div class="ba-slider__after" id="ba-after-3"><img src="assets/img/ba-mentoplastia-despues.jpg" alt="Después de mentoplastia" loading="lazy" /></div>
+          <div class="ba-slider" data-slider="3" role="img" aria-label="Antes y después de rinoseptoplastia secundaria">
+            <div class="ba-slider__before"><img src="assets/img/ba-caso11-antes.jpg" alt="Antes de rinoseptoplastia secundaria" loading="lazy" /></div>
+            <div class="ba-slider__after" id="ba-after-3"><img src="assets/img/ba-caso11-despues.jpg" alt="Después de rinoseptoplastia secundaria" loading="lazy" /></div>
             <div class="ba-slider__handle" id="ba-handle-3" aria-hidden="true"><div class="ba-slider__btn"><span class="ba-slider__arrow" aria-hidden="true">‹›</span></div></div>
             <span class="ba-slider__tag ba-slider__tag--before" aria-hidden="true">Antes</span>
             <span class="ba-slider__tag ba-slider__tag--after" aria-hidden="true">Después</span>
           </div>
-          <div class="ba-card__label">Mentoplastia</div>
+          <div class="ba-card__label">Rinoseptoplastia secundaria</div>
         </div>
-        <!-- ════ SLIDER 4 · HUECO PROVISORIO ════
-             Aca iba el caso de rinoseptoplastia secundaria que el Dr. pidio
-             retirar. Lauti quiere que la grilla quede siempre en cuatro, asi
-             que el hueco queda a la vista hasta elegir el caso que lo ocupe.
-
-             ANTES DE PUBLICAR: reemplazar este bloque por un .ba-card normal
-             (copiar el SLIDER 3 y cambiar data-slider, los dos id y las dos
-             fotos) o, si no hay caso, borrar este bloque y volver .ba-grid a
-             tres columnas. NO publicar la web con el recuadro punteado. -->
-        <div class="ba-card ba-card--placeholder">
-          <div class="ba-ph">
-            <span class="ba-ph__icon" aria-hidden="true">＋</span>
-            <p class="ba-ph__text">Hueco para el cuarto caso.<br />Falta elegir cual va aca.</p>
+        <!-- SLIDER 4 -->
+        <div class="ba-card">
+          <div class="ba-slider" data-slider="4" role="img" aria-label="Antes y después de rinoseptoplastia">
+            <div class="ba-slider__before"><img src="assets/img/ba-caso05-antes.jpg" alt="Antes de rinoseptoplastia" loading="lazy" /></div>
+            <div class="ba-slider__after" id="ba-after-4"><img src="assets/img/ba-caso05-despues.jpg" alt="Después de rinoseptoplastia" loading="lazy" /></div>
+            <div class="ba-slider__handle" id="ba-handle-4" aria-hidden="true"><div class="ba-slider__btn"><span class="ba-slider__arrow" aria-hidden="true">‹›</span></div></div>
+            <span class="ba-slider__tag ba-slider__tag--before" aria-hidden="true">Antes</span>
+            <span class="ba-slider__tag ba-slider__tag--after" aria-hidden="true">Después</span>
           </div>
-          <div class="ba-card__label">Por definir</div>
+          <div class="ba-card__label">Rinoseptoplastia</div>
         </div>
       </div>
       <p class="ba-note">Casos reales del Dr. Palacios.</p>
@@ -402,11 +396,12 @@
         <div class="about__content reveal">
           <span class="section-kicker">Sobre el doctor</span>
           <h2 class="about__name" id="doctor-title">Dr. Wilmer Palacios Torrealba</h2>
-          <p class="about__title">Médico Otorrinolaringólogo · Rinólogo<br />Diplomado en Psiconeuroinmunología</p>
+          <p class="about__title">Médico Otorrinolaringólogo · Rinólogo<br />Diplomado en Psiconeuroinmunoendocrinología</p>
           <p class="about__bio">Soy otorrinolaringólogo, con subespecialidad en rinología y cirugía funcional y estética nasal. Opero narices desde 1996: más de treinta años alrededor de una sola estructura. Función y forma, en ese orden.</p>
-          <p class="about__bio">Me formé en la Universidad de Chile, en 2008. Atiendo de lunes a viernes en el Servicio de Otorrinolaringología del Centro Médico Docente La Trinidad, en Caracas. Soy miembro de la Sociedad Venezolana de Otorrinolaringología e integro su Comité de Microbiota, donde investigo la microbiota nasal y la rinitis alérgica.</p>
-          <p class="about__bio">Trabajo con técnicas de preservación y ultrasónicas, y como diplomado en psiconeuroinmunología evalúo a la persona completa antes de operar. No busco transformar caras, busco que el paciente respire mejor y que, al mirarse al espejo, se siga reconociendo.</p>
-          <p class="about__bio"><em>"El objetivo más importante en toda rinoplastia es dar un resultado satisfactorio y definitivo a largo plazo. Por eso pido paciencia: la nariz definitiva tarda al menos dos años en verse."</em></p>
+          <p class="about__bio">Soy especialista en Otorrinolaringología por la Universidad Central de Venezuela, formado en el Hospital Universitario de Caracas. Atiendo de lunes a viernes en el Servicio de Otorrinolaringología del Centro Médico Docente La Trinidad, en Caracas, donde fui jefe del servicio entre 2002 y 2022.</p>
+          <p class="about__bio">Soy profesor del Fellowship en Rinología y Cirugía Estética Facial de la Sociedad Venezolana de Rinología y Cirugía Estética Facial, y miembro de la Sociedad Venezolana de Otorrinolaringología, donde integro el Comité de Microbiota e investigo la microbiota nasal y la rinitis alérgica. En 2016 me diplomé en psiconeuroinmunoendocrinología en la Universidad de los Andes.</p>
+          <p class="about__bio">Trabajo con técnicas de preservación y ultrasónicas, y como diplomado en psiconeuroinmunoendocrinología evalúo a la persona completa antes de operar. No busco transformar caras, busco que el paciente respire mejor y que, al mirarse al espejo, se siga reconociendo.</p>
+          <p class="about__bio"><em>"El objetivo más importante en toda rinoplastia es dar un resultado satisfactorio y definitivo a largo plazo. Por eso pido paciencia: la cicatrización tarda entre dos y tres años en dar resultados definitivos."</em></p>
         </div>
       </div>
     </div>
@@ -444,7 +439,7 @@
           <p>Sostenido en el tiempo, ese estado puede inmunodeprimir al organismo o, al contrario, favorecer respuestas inmunológicas hiperactivas vinculadas con enfermedades autoinmunes. El estrés crónico también afecta a células clave de la defensa, como las <strong>Natural Killer</strong>.</p>
           <p>Y repercute en la barrera intestinal: favorece la permeabilidad y un estado de inflamación de bajo grado. Ese terreno inflamatorio silencioso actúa como base o facilitador de muchas enfermedades crónicas.</p>
           <p>Por eso, antes de operar, quiero saber con cuánta reserva llega esa persona al quirófano. Cuando la carga es alta, primero trabajamos en descomprimir ese estrés y después vamos a cirugía: el paciente llega mejor y la cirugía es más segura.</p>
-          <p>Con la estética pasa algo parecido: la nariz no se mira sola. La cara se lee en tercios, y muchos pacientes que llegan por la nariz tienen además un mentón que no terminó de crecer. En esos casos trabajo junto al cirujano maxilofacial, porque lo que se busca es el equilibrio de la cara entera.</p>
+          <p>Con la estética pasa algo parecido: la nariz no se mira sola. La cara se lee en tercios, y muchos pacientes que llegan por la nariz tienen además un mentón que no terminó de crecer. Yo no hago mentoplastia: el avance de mentón lo realiza el cirujano maxilofacial. Es un trabajo multidisciplinario, y operamos juntos, porque lo que se busca es el equilibrio de los tercios faciales.</p>
         </div>
 
         <div class="enfoque__dims reveal">
@@ -491,8 +486,8 @@
       <ul class="consulta-list reveal">
         <li class="consulta-item">
           <span class="consulta-item__num" aria-hidden="true">01</span>
-          <strong>Cuestionarios multidimensionales</strong>
-          <span>Para entender con qué carga llega esa persona y qué está sosteniendo sus síntomas.</span>
+          <strong>Valoración multidimensional preoperatoria</strong>
+          <span>Un cuestionario propio que mide las cinco dimensiones antes de la cirugía, para saber con qué carga llega esa persona y qué está sosteniendo sus síntomas.</span>
         </li>
         <li class="consulta-item">
           <span class="consulta-item__num" aria-hidden="true">02</span>
@@ -660,8 +655,8 @@
     </div>
   </footer>
 
-  <script defer src="lib/gsap.min.js?v=20261207b"></script>
-  <script defer src="lib/ScrollTrigger.min.js?v=20261207b"></script>
-  <script defer src="main.js?v=20261207b"></script>
+  <script defer src="lib/gsap.min.js?v=20261209a"></script>
+  <script defer src="lib/ScrollTrigger.min.js?v=20261209a"></script>
+  <script defer src="main.js?v=20261209a"></script>
 </body>
 </html>
