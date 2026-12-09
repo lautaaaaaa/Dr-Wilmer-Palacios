@@ -655,12 +655,13 @@ p { font-size: clamp(0.93rem, 1.5vw, 1.05rem); color: var(--text-soft); line-hei
   border-radius: var(--radius-md);
   user-select: none;
   touch-action: none;
-  /* 3:4 vertical, no 4:3 horizontal como en la plantilla dental genérica:
-     las fotos reales del Dr. Palacios son retratos de perfil/frente en
-     formato vertical, no las tomas horizontales de boca que trae el
-     template odontológico. Forzar 4:3 aquí recortaría la frente o el
-     mentón de cada foto. */
-  aspect-ratio: 3/4;
+  /* Vertical, no horizontal como en la plantilla dental genérica: las
+     fotos del Dr. Palacios son retratos de frente, tres cuartos, perfil y
+     base nasal, no las tomas horizontales de boca que trae el template
+     odontológico. Pero 3:4 hacía una fila demasiado alta con cuatro casos
+     al lado: 4:5 la baja sin obligar a sacar ninguno, y el recorte se hace
+     en la propia foto (no con cover) para no perder frente ni mentón. */
+  aspect-ratio: 4/5;
   background: var(--bg-dark2);
   cursor: col-resize;
 }
