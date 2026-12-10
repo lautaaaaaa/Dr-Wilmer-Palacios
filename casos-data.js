@@ -399,5 +399,13 @@ window.CASOS = [
     tipo: 'secundaria', abordaje: null, injerto: null,
     postop: null,
     desc: 'Rinoplastia secundaria. Presentaba colapsos valvulares bilaterales por retracción cicatrizal.'
+  },
+  {
+    id: 'caso-45',
+    titulo: 'Rinoplastia primaria por abordaje cerrado y mentoplastia',
+    fotos: ['Caso45a.jpg', 'Caso45b.jpg', 'Caso45c.jpg', 'Caso45d.jpg'],
+    tipo: 'primaria', abordaje: 'cerrado', injerto: null,
+    postop: '1 año post op',
+    desc: 'Rinoplastia primaria por abordaje cerrado y mentoplastia, equilibrando los tercios faciales. 1 año post op.'
   }
 ];
