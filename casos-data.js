@@ -407,5 +407,82 @@ window.CASOS = [
     tipo: 'primaria', abordaje: 'cerrado', injerto: null,
     postop: '1 año post op',
     desc: 'Rinoplastia primaria por abordaje cerrado y mentoplastia, equilibrando los tercios faciales. 1 año post op.'
+  },
+  // ─── VIDEOS ───
+  // video: archivo en assets/casos (CasoNN.mp4). Al lado van CasoNN-ficha.jpg (portada
+  // 4:3 de la tarjeta) y CasoNN-video.jpg (portada del video entero).
+  // medidas: ancho y alto del video. encuadre: x, y, ancho y alto del pedazo que se ve
+  // en la tarjeta, en píxeles del video. En "Ver caso completo" se ve sin recortar.
+  {
+    id: 'caso-46',
+    titulo: 'Rinoseptoplastia primaria',
+    video: 'Caso46.mp4', medidas: [720, 1280], encuadre: [90, 436, 540, 405], duracion: '0:44',
+    tipo: 'primaria', abordaje: null, injerto: null,
+    postop: null,
+    desc: 'Rinoseptoplastia primaria, preoperatorio y postoperatorio. Agosto de 2025.'
+  },
+  {
+    id: 'caso-47',
+    titulo: 'Rinoseptoplastia primaria estructural ultrasónica',
+    video: 'Caso47.mp4', medidas: [720, 1280], encuadre: [0, 320, 720, 540], duracion: '0:24',
+    tipo: 'primaria', abordaje: null, injerto: null,
+    postop: null,
+    desc: 'Rinoseptoplastia primaria estructural ultrasónica en paciente masculino.\nMis principales objetivos al realizar una cirugía nasal son optimizar la función nasal, crear una apariencia estética natural y proveer resultados satisfactorios a largo plazo, ya que la cicatrización definitiva de la nariz es muy lenta.\nCirugía realizada en compañía del Dr. Jesús Franco. Junio de 2026.'
+  },
+  {
+    id: 'caso-48',
+    titulo: 'Rinoplastia primaria de preservación',
+    video: 'Caso48.mp4', medidas: [720, 1280], encuadre: [90, 436, 540, 405], duracion: '0:38',
+    tipo: 'primaria', abordaje: null, injerto: null,
+    postop: null,
+    desc: 'Resultados que preservan la identidad.\nEn esta rinoplastia primaria de preservación logramos reestructurar y refinar el dorso y la punta nasal, manteniendo intactos los ligamentos y la anatomía natural de la paciente. El resultado es un perfil armónico, funcional y en perfecto equilibrio con sus facciones.\nCirugía realizada en compañía del Dr. Jesús Franco. Junio de 2026.'
+  },
+  {
+    id: 'caso-49',
+    titulo: 'Rinoseptoplastia primaria híbrida',
+    video: 'Caso49.mp4', medidas: [720, 1280], encuadre: [90, 436, 540, 405], duracion: '0:38',
+    tipo: 'primaria', abordaje: null, injerto: null,
+    postop: null,
+    desc: 'Rinoseptoplastia primaria en paciente femenina. Se realizó dorso de preservación y punta estructural, buscando función, armonía y belleza en los resultados.\nCirugía realizada en conjunto con el Dr. Jesús Franco. Agosto de 2026.'
+  },
+  {
+    id: 'caso-50',
+    titulo: 'Rinoseptoplastia primaria híbrida',
+    video: 'Caso50.mp4', medidas: [720, 1280], encuadre: [90, 436, 540, 405], duracion: '0:44',
+    tipo: 'primaria', abordaje: null, injerto: null,
+    postop: null,
+    desc: 'Conservar la naturalidad sin perder precisión. Les comparto el antes y después de esta rinoseptoplastia híbrida, un procedimiento en el que combinamos lo mejor de dos mundos.\nPreservación de dorso: mantenemos la estructura anatómica natural del puente nasal para lograr perfilados suaves, armónicos, y evitar la apariencia de nariz operada.\nPunta estructurada: trabajamos con un soporte firme y definitivo que garantiza definición, simetría y estabilidad con el paso del tiempo.\nEl objetivo principal de la técnica híbrida no es solo transformar el perfil, sino asegurar una función respiratoria óptima manteniendo intacta la identidad facial.\nCirugía realizada con el Dr. Jesús Franco. Agosto de 2026.'
+  },
+  {
+    id: 'caso-51',
+    titulo: 'Rinoseptoplastia primaria híbrida con injerto costal',
+    video: 'Caso51.mp4', medidas: [720, 1280], encuadre: [90, 436, 540, 405], duracion: '0:33',
+    tipo: 'primaria', abordaje: null, injerto: 'costal',
+    postop: null,
+    desc: 'Paciente masculino que presentaba una rinoseptodesviación severa a la izquierda, que afectaba seriamente su respiración, su armonía facial y, así, su calidad de vida.\nPara corregir una estructura con tanta tensión y devolver la función respiratoria, el Dr. Jesús Franco y mi persona realizamos una rinoseptoplastia híbrida utilizando injerto de cartílago costal. Logramos centrar el eje nasal, reconstruir el tabique de forma estable y devolver una vía aérea completamente funcional, dándole un perfil armónico.\nLa cirugía estética y funcional nasal no busca transformar rostros, sino devolver la armonía y la salud respiratoria. Agosto de 2026.'
+  },
+  {
+    id: 'caso-52',
+    titulo: 'Rinoseptoplastia primaria híbrida con injerto costal',
+    video: 'Caso52.mp4', medidas: [720, 1280], encuadre: [90, 436, 540, 405], duracion: '0:40',
+    tipo: 'primaria', abordaje: null, injerto: 'costal',
+    postop: null,
+    desc: 'El Dr. Jesús Franco y mi persona les presentamos el caso de un paciente masculino que operamos juntos. Llegó con una septodesviación obstructiva severa que le impedía respirar con normalidad. Al evaluarlo, nos encontramos con un reto adicional: contaba con muy poco cartílago septal disponible para la reconstrucción.\nPara resolver tanto el problema funcional como la parte estética, recurrimos al injerto de cartílago costal. Este recurso nos brindó el soporte estructural necesario para corregir la vía aérea y, al mismo tiempo, modelar un dorso recto, firme y varonil.\nEl resultado: una función respiratoria plenamente restablecida y una estética armónica, natural y respetuosa con sus rasgos masculinos.'
+  },
+  {
+    id: 'caso-53',
+    titulo: 'Rinoplastia con preservación de dorso y punta estructural',
+    video: 'Caso53.mp4', medidas: [960, 720], encuadre: [0, 0, 960, 720], duracion: '0:12',
+    tipo: null, abordaje: null, injerto: null,
+    postop: null,
+    desc: 'Preservación, estructura y armonía: el arte de la rinoplastia moderna. Les comparto este cambio inmediato en quirófano, donde implementamos técnicas de preservación de dorso y cirugía estructural de la punta nasal.\nAlineación de la pirámide nasal: conseguimos rectificar el eje nasal para lograr un dorso simétrico, continuo y armónico desde la vista lateral.\nPreservación del dorso: mantenemos las estructuras anatómicas naturales del dorso, logrando una transición suave y reduciendo el traumatismo quirúrgico.\nManejo estructural de la punta: se redefinieron los cartílagos para darle mejor soporte, definición y rotación, proyectando una punta limpia y proporcionada en la vista de perfil.\nEl resultado habla por sí solo: un dorso rectificado y una punta refinada que encaja de forma natural con el resto del rostro.\nCirugía realizada en compañía del Dr. Jesús Franco. Agosto de 2026.'
+  },
+  {
+    id: 'caso-54',
+    titulo: 'Rinoplastia primaria con preservación dorsal y punta estructural',
+    video: 'Caso54.mp4', medidas: [1276, 718], encuadre: [160, 0, 957, 718], duracion: '0:43',
+    tipo: 'primaria', abordaje: null, injerto: null,
+    postop: null,
+    desc: 'Hoy les comparto un caso de rinoplastia primaria donde el protagonista es el respeto por lo natural. Partimos de una premisa fundamental: respetar la anatomía original y construir estabilidad a largo plazo.\nOptamos por una preservación dorsal combinada con un abordaje de punta estructural, lo que nos permitió conservar la continuidad de las líneas estéticas dorsales sin sacrificar el soporte valvular ni la función respiratoria. Al trabajar la punta con criterio estructural, logramos una proyección natural y una rotación caudal precisa, afinando la transición entre el dorso, la punta y la base nasal.\nEl objetivo no es imponer un molde artificial, sino acompañar la arquitectura facial del paciente para alcanzar un resultado armónico, natural y estéticamente bello que resista el paso del tiempo.\nSiempre en compañía del Dr. Jesús Franco. Noviembre de 2026.'
   }
 ];

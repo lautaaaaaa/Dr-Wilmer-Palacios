@@ -145,12 +145,113 @@
     pintarTanda();
   }
 
+  // ─── VIDEOS ─────────────────────────────────────────────────────────
+  /* Nada se reproduce solo: la tarjeta muestra una portada con un botón de
+     play, y el archivo recién se descarga cuando alguien lo toca. Suena un
+     solo video por vez, y se pausa si sale de pantalla. */
+  var ICONO_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="ico-play" d="M8 5.2v13.6a.8.8 0 0 0 1.22.68l10.9-6.8a.8.8 0 0 0 0-1.36l-10.9-6.8A.8.8 0 0 0 8 5.2z"/><path class="ico-pausa" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>';
+
+  function portada(caso, cual) {
+    return RUTA + caso.video.replace('.mp4', '-' + cual + '.jpg');
+  }
+
+  function botonPlay(caso) {
+    var b = el('button', 'caso__play');
+    b.type = 'button';
+    b.innerHTML = ICONO_PLAY;
+    b.setAttribute('aria-label', 'Reproducir video: ' + caso.titulo);
+    return b;
+  }
+
+  function pausarVideos(menos) {
+    Array.prototype.forEach.call(document.querySelectorAll('video'), function(v) {
+      if (v !== menos) v.pause();
+    });
+  }
+
+  function reproducir(video) {
+    pausarVideos(video);
+    var p = video.play();
+    if (p && p.catch) p.catch(function() {});   // pausa antes de terminar de cargar
+  }
+
+  var observadorVideo = ('IntersectionObserver' in window)
+    ? new IntersectionObserver(function(entradas) {
+        entradas.forEach(function(e) { if (!e.isIntersecting) e.target.pause(); });
+      })
+    : null;
+
+  function crearVisorVideo(caso, indice) {
+    var visor = el('div', 'caso__visor');
+    var marco = el('div', 'caso__marco caso__marco--video');
+
+    var img = el('img', 'caso__foto is-current');
+    img.src = portada(caso, 'ficha');
+    img.alt = caso.titulo + ', video';
+    img.loading = indice < 3 ? 'eager' : 'lazy';
+    img.decoding = 'async';
+    marco.appendChild(img);
+
+    var boton = botonPlay(caso);
+    marco.appendChild(boton);
+    var video = null;
+
+    function crearVideo() {
+      /* El video se agranda y se corre para que en la tarjeta se vea solo el
+         encuadre (4:3). El resto queda tapado por el overflow del marco. */
+      var m = caso.medidas, c = caso.encuadre;
+      video = el('video', 'caso__video');
+      video.playsInline = true;
+      video.src = RUTA + caso.video;
+      video.style.width  = (m[0] / c[2] * 100) + '%';
+      video.style.height = (m[1] / c[3] * 100) + '%';
+      video.style.left   = (-c[0] / c[2] * 100) + '%';
+      video.style.top    = (-c[1] / c[3] * 100) + '%';
+      video.addEventListener('playing', function() {
+        marco.classList.remove('is-cargando');
+        marco.classList.add('is-empezado', 'is-sonando');
+        boton.setAttribute('aria-label', 'Pausar video');
+      });
+      video.addEventListener('pause', function() {
+        marco.classList.remove('is-sonando', 'is-cargando');
+        boton.setAttribute('aria-label', 'Reproducir video: ' + caso.titulo);
+      });
+      video.addEventListener('ended', function() {
+        marco.classList.remove('is-empezado');   // vuelve la portada
+        video.currentTime = 0;
+      });
+      marco.insertBefore(video, img);
+      if (observadorVideo) observadorVideo.observe(video);
+    }
+
+    marco.addEventListener('click', function() {
+      if (!video) crearVideo();
+      if (video.paused) {
+        marco.classList.add('is-cargando');
+        reproducir(video);
+      } else {
+        video.pause();
+      }
+    });
+    visor.appendChild(marco);
+
+    // Misma fila que los puntos de las fotos, para que la tarjeta mida igual.
+    var pie = el('div', 'caso__angulos');
+    pie.appendChild(el('span', 'caso__contador', 'Video · ' + caso.duracion));
+    visor.appendChild(pie);
+    return visor;
+  }
+
   // ─── PINTAR UN CASO ─────────────────────────────────────────────────
   function crearCaso(caso, indice) {
     var art = el('article', 'caso reveal');
     art.id = caso.id;
+    art.appendChild(caso.video ? crearVisorVideo(caso, indice) : crearVisorFotos(caso, indice));
+    art.appendChild(crearInfo(caso));
+    return art;
+  }
 
-    // ── Visor ──
+  function crearVisorFotos(caso, indice) {
     var visor = el('div', 'caso__visor');
     var marco = el('div', 'caso__marco');
 
@@ -229,8 +330,11 @@
       caso.fotos.length > 1 ? 'Vista 1 de ' + caso.fotos.length : '1 vista');
     angulos.appendChild(contador);
     visor.appendChild(angulos);
+    visor.vistaActual = function() { return estado.i; };
+    return visor;
+  }
 
-    // ── Info ──
+  function crearInfo(caso) {
     /* Sin las píldoras de tipo/abordaje/injerto: repetían lo que ya dice el
        título ("Rinoplastia secundaria con injerto costal" + "Secundaria" +
        "Injerto costal") y no sumaban nada. Esa información sigue estando en
@@ -257,12 +361,12 @@
 
     var zoom = el('button', 'caso__zoom', 'Ver caso completo');
     zoom.type = 'button';
-    zoom.addEventListener('click', function() { abrirLightbox(caso, estado.i); });
+    zoom.addEventListener('click', function() {
+      var visor = document.querySelector('#' + caso.id + ' .caso__visor');
+      abrirLightbox(caso, visor && visor.vistaActual ? visor.vistaActual() : 0);
+    });
     info.appendChild(zoom);
-
-    art.appendChild(visor);
-    art.appendChild(info);
-    return art;
+    return info;
   }
 
   // ─── CARGA POR TANDAS ───────────────────────────────────────────────
@@ -328,6 +432,7 @@
     lb.raiz    = document.getElementById('lightbox');
     if (!lb.raiz) return;
     lb.img     = document.getElementById('lb-img');
+    lb.video   = document.getElementById('lb-video');
     lb.num     = document.getElementById('lb-num');
     lb.titulo  = document.getElementById('lb-titulo');
     lb.meta    = document.getElementById('lb-meta');
@@ -464,10 +569,41 @@
     lb.img.addEventListener('dragstart', function(e) { e.preventDefault(); });
   }
 
+  // El video entero, sin recortar. Arranca en pausa, con su botón de play.
+  function pintarVideo() {
+    var m = lbCaso.medidas;
+    lb.video.style.setProperty('--ar', m[0] / m[1]);
+    var video = el('video');
+    video.playsInline = true;
+    video.controls = true;
+    video.preload = 'none';
+    video.poster = portada(lbCaso, 'video');
+    video.src = RUTA + lbCaso.video;
+    var boton = botonPlay(lbCaso);
+    boton.addEventListener('click', function() { reproducir(video); });
+    video.addEventListener('play', function() { lb.video.classList.add('is-empezado'); });
+    lb.video.appendChild(video);
+    lb.video.appendChild(boton);
+  }
+
+  function quitarVideo() {
+    var video = lb.video.querySelector('video');
+    if (video) { video.pause(); video.removeAttribute('src'); video.load(); }
+    lb.video.innerHTML = '';
+    lb.video.classList.remove('is-empezado');
+  }
+
   function pintarLightbox() {
     reiniciarZoom();
-    lb.img.src = RUTA + lbCaso.fotos[lbIndice];
-    lb.img.alt = lbCaso.titulo + ', antes y después, vista ' + (lbIndice + 1);
+    quitarVideo();
+    lb.img.hidden = !!lbCaso.video;
+    lb.video.hidden = !lbCaso.video;
+    if (lbCaso.video) {
+      pintarVideo();
+    } else {
+      lb.img.src = RUTA + lbCaso.fotos[lbIndice];
+      lb.img.alt = lbCaso.titulo + ', antes y después, vista ' + (lbIndice + 1);
+    }
     lb.num.textContent = numeroDe(lbCaso);
     lb.titulo.textContent = lbCaso.titulo;
 
@@ -478,14 +614,17 @@
     lb.desc.innerHTML = '';
     parrafos(lbCaso.desc).forEach(function(p) { lb.desc.appendChild(el('p', null, p)); });
 
-    var total = lbCaso.fotos.length;
-    lb.cont.textContent = 'Vista ' + (lbIndice + 1) + ' de ' + total;
+    var total = lbCaso.video ? 1 : lbCaso.fotos.length;
+    lb.cont.textContent = lbCaso.video
+      ? 'Video · ' + lbCaso.duracion
+      : 'Vista ' + (lbIndice + 1) + ' de ' + total;
     lb.prev.hidden = total < 2;
     lb.next.hidden = total < 2;
   }
 
   function abrirLightbox(caso, indice) {
     if (!lb.raiz) return;
+    pausarVideos();
     lbCaso = caso;
     lbIndice = indice || 0;
     pintarLightbox();
@@ -495,6 +634,7 @@
   }
 
   function moverLightbox(paso) {
+    if (lbCaso.video) return;   // las flechas quedan para adelantar el video
     var total = lbCaso.fotos.length;
     lbIndice = (lbIndice + paso + total) % total;
     pintarLightbox();
@@ -504,6 +644,7 @@
     lb.raiz.classList.remove('is-open');
     lb.raiz.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('lb-abierto');
+    quitarVideo();
   }
 
   // ─── ARRANQUE ───────────────────────────────────────────────────────

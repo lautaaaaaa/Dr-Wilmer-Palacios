@@ -248,6 +248,43 @@
   .caso__nav { opacity: 0.92; }
 }
 
+/* ── Videos ──
+   Misma caja 4:3 que las fotos. El tamaño y la posición del <video> los
+   escribe casos.js: lo agranda para que se vea solo el encuadre. */
+.caso__marco--video { cursor: pointer; }
+.caso__video { position: absolute; max-width: none; object-fit: fill; }
+.caso__marco--video.is-empezado .caso__foto { opacity: 0; }
+
+.caso__play {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  width: 58px; height: 58px;
+  display: grid; place-items: center;
+  border: none; border-radius: 50%;
+  background: rgba(246,243,238,0.92);
+  color: var(--navy);
+  box-shadow: 0 6px 24px rgba(9,17,26,0.4);
+  cursor: pointer;
+  transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-out), background 0.25s;
+}
+.caso__play svg { width: 26px; height: 26px; fill: currentColor; }
+.caso__play .ico-pausa { display: none; }
+.caso__marco--video:hover .caso__play,
+.lb__video .caso__play:hover { transform: translate(-50%, -50%) scale(1.08); background: #fff; }
+
+/* Reproduciendo: el botón se esconde y al pasar el mouse ofrece la pausa. */
+.caso__marco.is-sonando .caso__play { opacity: 0; }
+.caso__marco.is-sonando .ico-play  { display: none; }
+.caso__marco.is-sonando .ico-pausa { display: block; }
+@media (hover: hover) {
+  .caso__marco.is-sonando:hover .caso__play { opacity: 0.85; }
+}
+.caso__marco.is-sonando .caso__play:focus-visible { opacity: 0.85; }
+.caso__marco.is-cargando .caso__play { animation: caso-cargando 0.9s ease-in-out infinite alternate; }
+@keyframes caso-cargando { to { opacity: 0.45; } }
+
 /* Puntos + contador de ángulos */
 .caso__angulos {
   display: flex;
@@ -429,6 +466,21 @@
 .lb__img.is-zoomed { cursor: grab; }
 .lb__img.is-zoomed:active { cursor: grabbing; }
 
+/* El video completo, en su proporción real (--ar la escribe casos.js). */
+.lb__video {
+  --alto: calc(100vh - 8rem);
+  position: relative;
+  aspect-ratio: var(--ar);
+  width: min(100%, calc(var(--alto) * var(--ar)));
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #000;
+}
+.lb__video[hidden], .lb__img[hidden], .lb__nav[hidden] { display: none; }
+.lb__video video { display: block; width: 100%; height: 100%; }
+.lb__video .caso__play { width: 74px; height: 74px; }
+.lb__video.is-empezado .caso__play { display: none; }
+
 .lb__cerrar {
   position: absolute;
   top: 1rem; right: 1rem;
@@ -523,6 +575,7 @@ body.lb-abierto { overflow: hidden; }
     padding: 1.5rem;
   }
   .lb__img { max-height: calc(58vh - 3rem); }
+  .lb__video { --alto: calc(58vh - 3rem); }
 }
 
 @media (max-width: 768px) {
