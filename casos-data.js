@@ -52,7 +52,7 @@ window.CASOS = [
   },
   {
     id: 'caso-04',
-    titulo: 'Rinoseptoplastia · seguimiento fotográfico',
+    titulo: 'Rinoseptoplastia',
     fotos: ['Caso04a.jpg', 'Caso04b.jpg', 'Caso04c.jpg', 'Caso04d.jpg'],
     tipo: null, abordaje: null, injerto: null,
     postop: '1 año post op',
@@ -60,7 +60,7 @@ window.CASOS = [
   },
   {
     id: 'caso-05',
-    titulo: 'Rinoseptoplastia · evolución de la cicatrización',
+    titulo: 'Rinoseptoplastia',
     fotos: ['Caso05a.jpg', 'Caso05b.jpg', 'Caso05c.jpg', 'Caso05d.jpg'],
     tipo: null, abordaje: null, injerto: null,
     postop: '9 meses post op',
@@ -92,11 +92,11 @@ window.CASOS = [
   },
   {
     id: 'caso-09',
-    titulo: 'Resultado natural',
+    titulo: 'TÍTULO PENDIENTE',
     fotos: ['Caso09a.jpg', 'Caso09b.jpg', 'Caso09c.jpg', 'Caso09d.jpg'],
     tipo: null, abordaje: null, injerto: null,
     postop: 'Septiembre 2024',
-    desc: 'Resultado natural.'
+    desc: 'TEXTO PENDIENTE · El Dr. no indicó qué procedimiento fue ni mandó la descripción de este caso.'
   },
   {
     id: 'caso-10',
