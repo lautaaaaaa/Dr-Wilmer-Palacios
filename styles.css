@@ -1242,20 +1242,6 @@ p { font-size: clamp(0.93rem, 1.5vw, 1.05rem); color: var(--text-soft); line-hei
   line-height: 1.15;
   margin-bottom: 0.3rem;
 }
-.about__title {
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--text-mute);
-  letter-spacing: 0.04em;
-  margin-bottom: 1.5rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-.about__title::before {
-  display: none;
-}
-
 .about__bio {
   font-size: 0.98rem;
   color: var(--text-soft);
