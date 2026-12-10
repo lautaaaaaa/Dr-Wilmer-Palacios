@@ -13,7 +13,9 @@
      tipo      · 'primaria' | 'secundaria' | null   (null = no lo dice)
      abordaje  · 'abierto'  | 'cerrado'    | null
      injerto   · 'costal'   | 'septal'     | 'sin-injerto' | null
-     postop    · texto corto del seguimiento, ej. '7 meses post op'.
+     postop    · SOLO el tiempo entre el antes y el después, en meses o años,
+                 ej. '7 meses post op'. Si el Dr. no lo dice va null y no
+                 sale etiqueta. Nunca una fecha suelta ('2024').
      desc      · descripción del Dr., tal cual la publicó (sin hashtags,
                  y traducida al español si la escribió en inglés).
                  Los saltos de línea se respetan como párrafos.
@@ -95,7 +97,7 @@ window.CASOS = [
     titulo: 'TÍTULO PENDIENTE',
     fotos: ['Caso09a.jpg', 'Caso09b.jpg', 'Caso09c.jpg', 'Caso09d.jpg'],
     tipo: null, abordaje: null, injerto: null,
-    postop: 'Septiembre 2024',
+    postop: null,
     desc: 'TEXTO PENDIENTE · El Dr. no indicó qué procedimiento fue ni mandó la descripción de este caso.'
   },
   {
@@ -103,7 +105,7 @@ window.CASOS = [
     titulo: 'Rinoseptoplastia primaria ultrasónica',
     fotos: ['Caso10a.jpg', 'Caso10b.jpg', 'Caso10c.jpg', 'Caso10d.jpg'],
     tipo: 'primaria', abordaje: null, injerto: null,
-    postop: '2024',
+    postop: null,
     desc: 'Rinoseptoplastia primaria ultrasónica. Servicio de Otorrinolaringología, Centro Médico Docente La Trinidad, Caracas, 2024.'
   },
   {
