@@ -263,5 +263,53 @@ window.CASOS = [
     tipo: 'secundaria', abordaje: null, injerto: null,
     postop: '3 años post op',
     desc: 'Rinoseptoplastia secundaria, 3 años post op.\nSe trabajó una punta nasal de piel gruesa, buscando definición en las diferentes proyecciones. En su cirugía anterior, las estructuras anatómicas habían sido modificadas y alteradas por la mala colocación de un implante, que fue retirado. Aun así, se logró naturalidad en los resultados.'
+  },
+  {
+    id: 'caso-28',
+    titulo: 'Rinoseptoplastia primaria',
+    fotos: ['Caso28a.jpg', 'Caso28b.jpg', 'Caso28c.jpg', 'Caso28d.jpg'],
+    tipo: 'primaria', abordaje: null, injerto: null,
+    postop: '3 años post op',
+    desc: 'Rinoseptoplastia primaria, 3 años post op.'
+  },
+  {
+    id: 'caso-29',
+    titulo: 'Rinoseptoplastia secundaria',
+    fotos: ['Caso29a.jpg', 'Caso29b.jpg', 'Caso29c.jpg', 'Caso29d.jpg'],
+    tipo: 'secundaria', abordaje: null, injerto: null,
+    postop: '1 año y medio post op',
+    desc: 'En una rinoseptoplastia secundaria, el trabajo es desarmar un tejido ya cicatrizado, donde las estructuras anatómicas ya han sido resecadas y modificadas, para luego reconstruir con injertos y armar, poniendo las estructuras en su posición natural, con una consecuente mejoría de la misma, siempre incluyendo la parte funcional. 1 año y medio post op.\n“Es mejor cirujano el que previene que el que sabe corregir”.'
+  },
+  {
+    id: 'caso-30',
+    titulo: 'Rinoseptoplastia',
+    fotos: ['Caso30a.jpg', 'Caso30b.jpg'],
+    tipo: null, abordaje: null, injerto: null,
+    postop: '2 años post op',
+    desc: 'Rinoseptoplastia, 2 años post op. Fotos de perfil y de tres cuartos (perfil social).'
+  },
+  {
+    id: 'caso-31',
+    titulo: 'Rinoseptoplastia secundaria',
+    fotos: ['Caso31a.jpg', 'Caso31b.jpg', 'Caso31c.jpg', 'Caso31d.jpg'],
+    tipo: 'secundaria', abordaje: null, injerto: null,
+    postop: '2 años post op',
+    desc: 'Rinoseptoplastia secundaria, 2 años post op.\nComo siempre decía mi maestro: “Es mejor cirujano el que previene que el que sabe corregir”. Dr. Fausto López Infantes, de México, a quien le debo gran parte de mi aprendizaje en el área de la rinología y de la vida.'
+  },
+  {
+    id: 'caso-32',
+    titulo: 'Rinoseptoplastia primaria en pirámide nasal desviada',
+    fotos: ['Caso32a.jpg', 'Caso32b.jpg', 'Caso32c.jpg', 'Caso32d.jpg'],
+    tipo: 'primaria', abordaje: null, injerto: null,
+    postop: '4 años post op',
+    desc: 'Rinoseptoplastia primaria, 4 años post op.\nProveer resultados satisfactorios a largo plazo es uno de los objetivos principales de esta cirugía, buscando que en las cuatro proyecciones fotográficas principales veamos esos cambios.\nEn las desviaciones acentuadas de la pirámide nasal, como en este caso, buscamos alinearla al centro para armonizar el rostro. Pero hay que tomar en cuenta en el preoperatorio que pueden existir asimetrías faciales, sobre todo del tercio inferior de la cara (mordidas cruzadas, desviación de la línea media, etc.), que no nos permitirán visualizar un rostro simétrico, y que la corrección de la pirámide nasal no será de un 100%. Al paciente se le deben informar con claridad estos detalles, por sus expectativas.'
+  },
+  {
+    id: 'caso-33',
+    titulo: 'Rinoseptoplastia primaria',
+    fotos: ['Caso33a.jpg', 'Caso33b.jpg', 'Caso33c.jpg', 'Caso33d.jpg'],
+    tipo: 'primaria', abordaje: null, injerto: null,
+    postop: '1 año post op',
+    desc: 'Rinoseptoplastia primaria, 1 año post op.\nPodemos ver en este caso clínico cómo, en el desarrollo facial, el dorso nasal subió para formar la giba, lo que hace que la piel del párpado inferior también descienda y abra más los ojos, haciendo que se vean más sobresaltados. Al realizar la gibectomía o un descenso del dorso, esa piel vuelve a su posición natural, permitiendo que los ojos luzcan con una forma más natural. Junto a las modificaciones nasales, podemos conseguir naturalidad y belleza en los resultados.\nLa cirugía nasal, tanto funcional como estética, en mi concepto tiene como objetivos: respirar, armonizar y belleza (BHB).'
   }
 ];
