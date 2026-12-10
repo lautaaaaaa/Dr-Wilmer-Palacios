@@ -213,5 +213,15 @@ window.CASOS = [
     tipo: 'primaria', abordaje: null, injerto: null,
     postop: '2 años post op',
     desc: 'Paciente con secuelas de respiración bucal, piel gruesa y retrognatia, con inconformidad por el desequilibrio entre los tercios faciales.\nPara lograr un resultado natural, funcional y estable en el tiempo, se combinó una rinoseptoplastia estructural —fundamental en pieles gruesas y vía aérea nasal— con una mentoplastia realizada junto al cirujano maxilofacial Dr. Paul Maurette, equilibrando el perfil y el tercio inferior del rostro.\nA los 2 años de evolución, se aprecia mayor armonía facial y un contorno más equilibrado una vez completado el asentamiento de los tejidos.\nLos resultados pueden variar según cada paciente.'
+  },
+  /* ── CASO 22 ───────────────────────────────────────────────────────────
+     De Instagram, publicado en inglés por el Dr. y traducido.           */
+  {
+    id: 'caso-22',
+    titulo: 'Rinoseptoplastia secundaria por abordaje externo',
+    fotos: ['Caso22a.jpg', 'Caso22b.jpg', 'Caso22c.jpg', 'Caso22d.jpg', 'Caso22e.jpg', 'Caso22f.jpg'],
+    tipo: 'secundaria', abordaje: 'abierto', injerto: null,
+    postop: '2 meses post op',
+    desc: 'Rinoseptoplastia secundaria, 2 meses post op.\nTrabajo de la punta nasal por abordaje externo: proyección, rotación cefálica, refinamiento de la punta y relación ala-columela 1:1. Esperamos que la recuperación y la cicatrización hagan el resto, hasta obtener una definición más permanente a los dos años.'
   }
 ];
