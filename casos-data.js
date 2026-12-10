@@ -311,5 +311,53 @@ window.CASOS = [
     tipo: 'primaria', abordaje: null, injerto: null,
     postop: '1 año post op',
     desc: 'Rinoseptoplastia primaria, 1 año post op.\nPodemos ver en este caso clínico cómo, en el desarrollo facial, el dorso nasal subió para formar la giba, lo que hace que la piel del párpado inferior también descienda y abra más los ojos, haciendo que se vean más sobresaltados. Al realizar la gibectomía o un descenso del dorso, esa piel vuelve a su posición natural, permitiendo que los ojos luzcan con una forma más natural. Junto a las modificaciones nasales, podemos conseguir naturalidad y belleza en los resultados.\nLa cirugía nasal, tanto funcional como estética, en mi concepto tiene como objetivos: respirar, armonizar y belleza (BHB).'
+  },
+  {
+    id: 'caso-34',
+    titulo: 'Rinoseptoplastia primaria',
+    fotos: ['Caso34a.jpg', 'Caso34b.jpg', 'Caso34c.jpg', 'Caso34d.jpg'],
+    tipo: 'primaria', abordaje: null, injerto: null,
+    postop: '2 años post op',
+    desc: 'Rinoseptoplastia primaria, 2 años post op.\nPodemos observar, en la foto de frente, la continuidad bilateral de la línea imaginaria ceja, dorso, punta nasal, igual que en su perfil social 3/4; y un perfil recto donde la punta le gana en altura al dorso de forma natural, triangularizando así la base nasal.\nSe trata siempre de buscar naturalidad en los resultados a largo plazo, permitiendo que la cicatrización sea tu aliada y no tu enemiga.'
+  },
+  {
+    id: 'caso-35',
+    titulo: 'Rinoseptoplastia primaria',
+    fotos: ['Caso35a.jpg', 'Caso35b.jpg', 'Caso35c.jpg', 'Caso35d.jpg'],
+    tipo: 'primaria', abordaje: null, injerto: null,
+    postop: '1 año post op',
+    desc: 'Rinoseptoplastia primaria, 1 año post op.'
+  },
+  {
+    id: 'caso-36',
+    titulo: 'Rinoseptoplastia primaria con aumento del radix',
+    fotos: ['Caso36a.jpg', 'Caso36b.jpg', 'Caso36c.jpg', 'Caso36d.jpg'],
+    tipo: 'primaria', abordaje: null, injerto: null,
+    postop: '2 años post op',
+    desc: 'Rinoseptoplastia primaria, 2 años post op. Se aumentó el radix, buscando equilibrio entre el tercio superior y el medio.'
+  },
+  {
+    id: 'caso-37',
+    titulo: 'Rinoplastia primaria con relleno del radix',
+    fotos: ['Caso37a.jpg', 'Caso37b.jpg', 'Caso37c.jpg', 'Caso37d.jpg'],
+    tipo: 'primaria', abordaje: null, injerto: 'septal',
+    postop: '2 años post op',
+    desc: 'Rinoplastia primaria, 2 años post op.\nBuscamos la armonía facial equilibrando los tercios del rostro, como en este caso, al rellenar con cartílago septal triturado la región del radix (el límite entre la frente y la nariz). Antes de la cirugía analizamos, diagnosticamos y diseñamos un plan quirúrgico a partir de la construcción fotográfica. Muchas veces, al rellenar el radix, tendemos a eliminar la giba en ese espacio y así logramos belleza, que desde mi punto de vista se obtiene armonizando el rostro y equilibrando los tercios faciales.\nPor eso, mi objetivo principal al realizar una rinoplastia es optimizar la función nasal y crear una nariz de apariencia natural, de acuerdo con los deseos del paciente y con mis sugerencias. Además, si para lograr esa armonía hiciera falta una mentoplastia que equilibre el tercio inferior, también forma parte del diagnóstico.\nComo la nariz necesita mucho tiempo para cicatrizar bien y mostrar resultados definitivos, los resultados a largo plazo se documentan mejor con un seguimiento fotográfico de al menos dos años, que nos permite observar la evolución de nuestro trabajo.'
+  },
+  {
+    id: 'caso-38',
+    titulo: 'Rinoplastia primaria en nariz mestiza',
+    fotos: ['Caso38a.jpg', 'Caso38b.jpg', 'Caso38c.jpg', 'Caso38d.jpg'],
+    tipo: 'primaria', abordaje: null, injerto: null,
+    postop: '1 año post op',
+    desc: 'Rinoplastia primaria, nariz mestiza, 1 año post op. Todavía falta más cicatrización, lo que nos impide ver resultados definitivos, como que se defina más la punta nasal.'
+  },
+  {
+    id: 'caso-39',
+    titulo: 'Rinoseptoplastia primaria',
+    fotos: ['Caso39a.jpg', 'Caso39b.jpg', 'Caso39c.jpg', 'Caso39d.jpg'],
+    tipo: 'primaria', abordaje: null, injerto: null,
+    postop: '3 años post op',
+    desc: 'Rinoseptoplastia primaria, 3 años post op.'
   }
 ];
