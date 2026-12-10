@@ -340,6 +340,7 @@
   padding: 0.26rem 0.62rem;
   white-space: nowrap;
 }
+.caso__postop--video { background: var(--navy); }
 .caso__titulo {
   font-family: var(--serif-display);
   font-weight: 500;
@@ -365,6 +366,10 @@
   overflow: hidden;
   min-height: calc(var(--caso-desc-lineas) * var(--caso-desc-alto) * 1em);
 }
+
+/* Los videos no tienen la fila de puntos y "Vista 1 de 4": ese alto se lo
+   queda la descripción con un renglón más, y la tarjeta mide igual. */
+.caso--video .caso__desc p { --caso-desc-lineas: 4; }
 
 .caso__zoom {
   margin-top: auto;
@@ -478,6 +483,9 @@
 }
 .lb__video[hidden], .lb__img[hidden], .lb__nav[hidden] { display: none; }
 .lb__video video { display: block; width: 100%; height: 100%; }
+/* Los videos no tienen audio: sin controles de volumen. */
+.lb__video video::-webkit-media-controls-mute-button,
+.lb__video video::-webkit-media-controls-volume-slider { display: none; }
 .lb__video .caso__play { width: 74px; height: 74px; }
 .lb__video.is-empezado .caso__play { display: none; }
 

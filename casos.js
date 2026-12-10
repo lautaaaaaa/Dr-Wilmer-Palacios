@@ -20,15 +20,33 @@
   var RUTA = 'assets/casos/';
   var TANDA = 6;              // casos por tanda (dos filas de la grilla)
 
-  // Etiquetas legibles de cada valor de filtro.
+  // Etiquetas legibles de cada dato de un caso.
   var ETIQUETAS = {
+    cirugia:  { rinoseptoplastia: 'Rinoseptoplastia', rinoplastia: 'Rinoplastia' },
     tipo:     { primaria: 'Primaria', secundaria: 'Secundaria' },
+    formato:  { fotos: 'Fotos', video: 'Videos' },
     abordaje: { abierto: 'Abordaje abierto', cerrado: 'Abordaje cerrado' },
     injerto:  { costal: 'Injerto costal', septal: 'Injerto septal', 'sin-injerto': 'Sin injerto' }
   };
-  var EJES = ['tipo', 'abordaje', 'injerto'];
 
-  var filtros = { tipo: null, abordaje: null, injerto: null };
+  /* Se filtra por cirugía, tipo y formato, que son los datos que tienen casi
+     todos los casos. Abordaje e injerto no: el Dr. los aclara en muy pocos,
+     y un "Injerto costal 3" hacía parecer que operó solo tres. Esos dos
+     quedan como píldoras dentro del caso completo. */
+  var EJES = ['cirugia', 'tipo', 'formato'];
+  var EJES_NOMBRE = { cirugia: 'cirugía', tipo: 'tipo', formato: 'formato' };
+  var PILDORAS = ['tipo', 'abordaje', 'injerto'];
+
+  var filtros = { cirugia: null, tipo: null, formato: null };
+
+  // La cirugía sale del título y el formato, de si el caso trae video: no
+  // hace falta cargarlos en casos-data.js.
+  CASOS.forEach(function(c) {
+    var m = /rinoseptoplastia|rinoplastia/i.exec(c.titulo);
+    c.cirugia = m ? m[0].toLowerCase() : null;
+    c.formato = c.video ? 'video' : 'fotos';
+  });
+
   var visibles = [];          // casos que pasan el filtro actual
   var pintados = 0;           // cuántos de esos ya están en el DOM
 
@@ -42,7 +60,7 @@
 
   function badgesDe(caso) {
     var out = [];
-    EJES.forEach(function(eje) {
+    PILDORAS.forEach(function(eje) {
       var v = caso[eje];
       if (v && ETIQUETAS[eje][v]) out.push(ETIQUETAS[eje][v]);
     });
@@ -73,7 +91,7 @@
       if (!valores.length) return;
 
       var grupo = el('div', 'casos-filtro-grupo');
-      grupo.appendChild(el('span', 'casos-filtro-grupo__label', eje));
+      grupo.appendChild(el('span', 'casos-filtro-grupo__label', EJES_NOMBRE[eje]));
 
       valores.forEach(function(valor) {
         var chip = el('button', 'chip');
@@ -147,7 +165,7 @@
 
   // ─── VIDEOS ─────────────────────────────────────────────────────────
   /* Nada se reproduce solo: la tarjeta muestra una portada con un botón de
-     play, y el archivo recién se descarga cuando alguien lo toca. Suena un
+     play, y el archivo recién se descarga cuando alguien lo toca. Corre un
      solo video por vez, y se pausa si sale de pantalla. */
   var ICONO_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="ico-play" d="M8 5.2v13.6a.8.8 0 0 0 1.22.68l10.9-6.8a.8.8 0 0 0 0-1.36l-10.9-6.8A.8.8 0 0 0 8 5.2z"/><path class="ico-pausa" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>';
 
@@ -202,6 +220,7 @@
       var m = caso.medidas, c = caso.encuadre;
       video = el('video', 'caso__video');
       video.playsInline = true;
+      video.muted = true;      // los archivos no traen audio
       video.src = RUTA + caso.video;
       video.style.width  = (m[0] / c[2] * 100) + '%';
       video.style.height = (m[1] / c[3] * 100) + '%';
@@ -234,17 +253,12 @@
       }
     });
     visor.appendChild(marco);
-
-    // Misma fila que los puntos de las fotos, para que la tarjeta mida igual.
-    var pie = el('div', 'caso__angulos');
-    pie.appendChild(el('span', 'caso__contador', 'Video · ' + caso.duracion));
-    visor.appendChild(pie);
     return visor;
   }
 
   // ─── PINTAR UN CASO ─────────────────────────────────────────────────
   function crearCaso(caso, indice) {
-    var art = el('article', 'caso reveal');
+    var art = el('article', 'caso reveal' + (caso.video ? ' caso--video' : ''));
     art.id = caso.id;
     art.appendChild(caso.video ? crearVisorVideo(caso, indice) : crearVisorFotos(caso, indice));
     art.appendChild(crearInfo(caso));
@@ -346,6 +360,7 @@
     var encabezado = el('div', 'caso__encabezado');
     encabezado.appendChild(el('span', 'caso__num', numeroDe(caso)));
     if (caso.postop) encabezado.appendChild(el('span', 'caso__postop', caso.postop));
+    else if (caso.video) encabezado.appendChild(el('span', 'caso__postop caso__postop--video', 'Video · ' + caso.duracion));
     info.appendChild(encabezado);
 
     info.appendChild(el('h2', 'caso__titulo', caso.titulo));
@@ -575,6 +590,7 @@
     lb.video.style.setProperty('--ar', m[0] / m[1]);
     var video = el('video');
     video.playsInline = true;
+    video.muted = true;      // los archivos no traen audio
     video.controls = true;
     video.preload = 'none';
     video.poster = portada(lbCaso, 'video');
