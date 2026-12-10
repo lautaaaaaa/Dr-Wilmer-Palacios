@@ -724,13 +724,6 @@ p { font-size: clamp(0.93rem, 1.5vw, 1.05rem); color: var(--text-soft); line-hei
 .ba-slider__tag--before { left: 0.6rem;  background: rgba(15,30,46,0.75); color: rgba(246,243,238,0.9); }
 .ba-slider__tag--after  { right: 0.6rem; background: var(--gold); color: #fff; }
 
-.ba-note {
-  text-align: center;
-  font-size: 0.75rem;
-  color: rgba(246,243,238,0.3);
-  margin-top: 1.5rem;
-  font-style: italic;
-}
 
 @media (max-width: 900px)  { .ba-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 500px)  { .ba-grid { grid-template-columns: 1fr; } }
@@ -1500,7 +1493,7 @@ p { font-size: clamp(0.93rem, 1.5vw, 1.05rem); color: var(--text-soft); line-hei
 }
 
 /* ─── CTA A LA GALERÍA DE CASOS ─────────────────────────────────────────
-   Vive dentro de .ba-section (fondo navy), debajo de .ba-note. Botón
+   Vive dentro de .ba-section (fondo navy), debajo de los sliders. Botón
    fantasma en cobre: no compite con el CTA sólido de "Agendar consulta". */
 .ba-cta { text-align: center; margin-top: 2rem; }
 .ba-cta__btn {
