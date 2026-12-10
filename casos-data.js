@@ -52,7 +52,7 @@ window.CASOS = [
   },
   {
     id: 'caso-04',
-    titulo: 'Rinoseptoplastia · seguimiento al primer año',
+    titulo: 'Rinoseptoplastia · seguimiento fotográfico',
     fotos: ['Caso04a.jpg', 'Caso04b.jpg', 'Caso04c.jpg', 'Caso04d.jpg'],
     tipo: null, abordaje: null, injerto: null,
     postop: '1 año post op',
@@ -60,7 +60,7 @@ window.CASOS = [
   },
   {
     id: 'caso-05',
-    titulo: 'Rinoseptoplastia · seguimiento a 9 meses',
+    titulo: 'Rinoseptoplastia · evolución de la cicatrización',
     fotos: ['Caso05a.jpg', 'Caso05b.jpg', 'Caso05c.jpg', 'Caso05d.jpg'],
     tipo: null, abordaje: null, injerto: null,
     postop: '9 meses post op',
@@ -206,7 +206,7 @@ window.CASOS = [
      eso queda explícito en el texto y no se toca.                       */
   {
     id: 'caso-21',
-    titulo: 'Rinoseptoplastia estructural · armonía facial a 2 años',
+    titulo: 'Rinoseptoplastia estructural · armonía facial',
     fotos: ['Caso21a.jpg', 'Caso21b.jpg', 'Caso21c.jpg', 'Caso21d.jpg'],
     tipo: 'primaria', abordaje: null, injerto: null,
     postop: '2 años post op',
