@@ -214,8 +214,8 @@ window.CASOS = [
     postop: '2 años post op',
     desc: 'Paciente con secuelas de respiración bucal, piel gruesa y retrognatia, con inconformidad por el desequilibrio entre los tercios faciales.\nPara lograr un resultado natural, funcional y estable en el tiempo, se combinó una rinoseptoplastia estructural —fundamental en pieles gruesas y vía aérea nasal— con una mentoplastia realizada junto al cirujano maxilofacial Dr. Paul Maurette, equilibrando el perfil y el tercio inferior del rostro.\nA los 2 años de evolución, se aprecia mayor armonía facial y un contorno más equilibrado una vez completado el asentamiento de los tejidos.\nLos resultados pueden variar según cada paciente.'
   },
-  /* ── CASO 22 ───────────────────────────────────────────────────────────
-     De Instagram, publicado en inglés por el Dr. y traducido.           */
+  /* ── CASO 22 EN ADELANTE ───────────────────────────────────────────────
+     De Instagram. Los que el Dr. publicó en inglés están traducidos.    */
   {
     id: 'caso-22',
     titulo: 'Rinoseptoplastia secundaria por abordaje externo',
@@ -223,5 +223,45 @@ window.CASOS = [
     tipo: 'secundaria', abordaje: 'abierto', injerto: null,
     postop: '2 meses post op',
     desc: 'Rinoseptoplastia secundaria, 2 meses post op.\nTrabajo de la punta nasal por abordaje externo: proyección, rotación cefálica, refinamiento de la punta y relación ala-columela 1:1. Esperamos que la recuperación y la cicatrización hagan el resto, hasta obtener una definición más permanente a los dos años.'
+  },
+  {
+    id: 'caso-23',
+    titulo: 'Nariz torcida',
+    fotos: ['Caso23a.jpg', 'Caso23b.jpg', 'Caso23c.jpg'],
+    tipo: null, abordaje: null, injerto: null,
+    postop: '2 años post op',
+    desc: 'La nariz torcida, 2 años post op. Uno de los mayores desafíos del cirujano es alinear la pirámide nasal.'
+  },
+  {
+    id: 'caso-24',
+    titulo: 'Rinoseptoplastia',
+    fotos: ['Caso24a.jpg', 'Caso24b.jpg', 'Caso24c.jpg', 'Caso24d.jpg'],
+    tipo: null, abordaje: null, injerto: null,
+    postop: '3 años post op',
+    desc: 'Rinoseptoplastia, 3 años post op.\nHay rostros, como en este caso, donde los tercios faciales están armónicos pero la nariz tiene pequeños detalles, como una punta poco definida, que al definirla y rotarla ligeramente nos da un aspecto de naturalidad en los resultados.'
+  },
+  {
+    id: 'caso-25',
+    titulo: 'Rinoseptoplastia',
+    fotos: ['Caso25a.jpg', 'Caso25b.jpg', 'Caso25c.jpg', 'Caso25d.jpg'],
+    tipo: null, abordaje: null, injerto: null,
+    postop: '2 años post op',
+    desc: 'Rinoseptoplastia, 2 años post op.\n1 · Optimizar la función nasal.\n2 · Crear una apariencia estética natural.\n3 · Proveer resultados satisfactorios a largo plazo.\nSon los principales objetivos en mi mente para realizar una cirugía nasal y obtener buenos resultados.'
+  },
+  {
+    id: 'caso-26',
+    titulo: 'Rinoseptoplastia secundaria por abordaje externo',
+    fotos: ['Caso26a.jpg', 'Caso26b.jpg', 'Caso26c.jpg', 'Caso26d.jpg', 'Caso26e.jpg'],
+    tipo: 'secundaria', abordaje: 'abierto', injerto: null,
+    postop: '2 años post op',
+    desc: 'Rinoseptoplastia secundaria por abordaje externo, 2 años post op.\nPodemos apreciar en este caso cómo, trabajando detalladamente el dorso, buscando la continuidad de esa línea imaginaria ceja, dorso, punta, y definiendo la punta nasal, logramos armonía y belleza, subiendo así su autoestima.'
+  },
+  {
+    id: 'caso-27',
+    titulo: 'Rinoseptoplastia secundaria con retiro de implante',
+    fotos: ['Caso27a.jpg', 'Caso27b.jpg', 'Caso27c.jpg', 'Caso27d.jpg', 'Caso27e.jpg', 'Caso27f.jpg'],
+    tipo: 'secundaria', abordaje: null, injerto: null,
+    postop: '3 años post op',
+    desc: 'Rinoseptoplastia secundaria, 3 años post op.\nSe trabajó una punta nasal de piel gruesa, buscando definición en las diferentes proyecciones. En su cirugía anterior, las estructuras anatómicas habían sido modificadas y alteradas por la mala colocación de un implante, que fue retirado. Aun así, se logró naturalidad en los resultados.'
   }
 ];
