@@ -359,5 +359,45 @@ window.CASOS = [
     tipo: 'primaria', abordaje: null, injerto: null,
     postop: '3 años post op',
     desc: 'Rinoseptoplastia primaria, 3 años post op.'
+  },
+  {
+    id: 'caso-40',
+    titulo: 'Rinoplastia primaria de punta bulbosa',
+    fotos: ['Caso40a.jpg', 'Caso40b.jpg', 'Caso40c.jpg'],
+    tipo: 'primaria', abordaje: 'abierto', injerto: null,
+    postop: '2 años post op',
+    desc: 'Rinoplastia primaria, punta bulbosa, abordaje externo, 2 años post op.'
+  },
+  {
+    id: 'caso-41',
+    titulo: 'Rinoseptoplastia secundaria por colapso valvular',
+    fotos: ['Caso41a.jpg', 'Caso41b.jpg', 'Caso41c.jpg'],
+    tipo: 'secundaria', abordaje: null, injerto: null,
+    postop: '2 años post op',
+    desc: 'Rinoseptoplastia secundaria, 2 años post op. Presentaba pinzamientos alares con colapsos valvulares.'
+  },
+  {
+    id: 'caso-42',
+    titulo: 'Rinoplastia',
+    fotos: ['Caso42a.jpg', 'Caso42b.jpg', 'Caso42c.jpg', 'Caso42d.jpg'],
+    tipo: null, abordaje: null, injerto: null,
+    postop: '3 años post op',
+    desc: 'Antes y después, 3 años post op.'
+  },
+  {
+    id: 'caso-43',
+    titulo: 'Rinoseptoplastia secundaria con camuflaje del dorso nasal',
+    fotos: ['Caso43a.jpg', 'Caso43b.jpg', 'Caso43c.jpg'],
+    tipo: 'secundaria', abordaje: null, injerto: null,
+    postop: '4 años post op',
+    desc: 'Rinoseptoplastia secundaria, 4 años post op. Se colocó un camuflaje de Permacol de 1 mm de espesor en el dorso nasal para regularizarlo.'
+  },
+  {
+    id: 'caso-44',
+    titulo: 'Rinoplastia secundaria por colapso valvular bilateral',
+    fotos: ['Caso44a.jpg', 'Caso44b.jpg', 'Caso44c.jpg'],
+    tipo: 'secundaria', abordaje: null, injerto: null,
+    postop: null,
+    desc: 'Rinoplastia secundaria. Presentaba colapsos valvulares bilaterales por retracción cicatrizal.'
   }
 ];
