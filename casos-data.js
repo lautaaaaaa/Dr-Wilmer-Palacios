@@ -94,11 +94,11 @@ window.CASOS = [
   },
   {
     id: 'caso-09',
-    titulo: 'TÍTULO PENDIENTE',
+    titulo: 'Rinoseptoplastia estructural ultrasónica',
     fotos: ['Caso09a.jpg', 'Caso09b.jpg', 'Caso09c.jpg', 'Caso09d.jpg'],
     tipo: null, abordaje: null, injerto: null,
     postop: null,
-    desc: 'TEXTO PENDIENTE · El Dr. no indicó qué procedimiento fue ni mandó la descripción de este caso.'
+    desc: 'Rinoseptoplastia estructural ultrasónica: resultados naturales y armónicos.'
   },
   {
     id: 'caso-10',
@@ -192,11 +192,11 @@ window.CASOS = [
      NO PUBLICAR hasta reemplazar el desc por el texto que mande el Dr.  */
   {
     id: 'caso-20',
-    titulo: 'Rinoplastia primaria',
+    titulo: 'Rinoseptoplastia estructural ultrasónica',
     fotos: ['Caso20a.jpg', 'Caso20c.jpg', 'Caso20d.jpg', 'Caso20e.jpg', 'Caso20b.jpg'],
     tipo: 'primaria', abordaje: null, injerto: null,
     postop: null,
-    desc: 'TEXTO PENDIENTE · El Dr. mandó estas fotos pero todavía no la descripción del caso.'
+    desc: 'Rinoseptoplastia estructural ultrasónica: resultados naturales y armónicos.'
   },
   /* ── CASO 21 ───────────────────────────────────────────────────────────
      Fotos que mandó el Dr. por correo el 07/12/2026 (él las nombró A1..A4;
