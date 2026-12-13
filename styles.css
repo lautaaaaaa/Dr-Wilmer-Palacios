@@ -1034,6 +1034,11 @@ p { font-size: clamp(0.93rem, 1.5vw, 1.05rem); color: var(--text-soft); line-hei
   margin-bottom: 0.55rem;
 }
 
+/* Si la última card queda sola en su fila (4 cards en 3 columnas), se
+   centra corriéndola media card: para eso es la grilla de seis. */
+@media (min-width: 901px) {
+  .services-grid > .service-card:last-child:nth-child(3n+1) { grid-column: 3 / span 2; }
+}
 @media (max-width: 900px) {
   /* Dos cards por fila: 4 columnas de las que cada card ocupa 2. */
   .services-grid { grid-template-columns: repeat(4, 1fr); }
